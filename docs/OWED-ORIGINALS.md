@@ -1,10 +1,28 @@
 # Photographs we need at a higher resolution
 
-**For Yagya. One list.** Last compiled **20 August 2026**.
+**For Yagya. One list.** Last compiled **20 August 2026**, re-checked against the live site **15 December
+2026**.
 
-**Group 1 is closed** — you delivered it within hours on 17 Aug. Groups 2 and 3 apply to the site as it
-ships today. **Group 4 applies only to `feat/home-v2`**, the restructured home page, and is worth nothing
-if that branch is not the one you keep.
+> ## ⚠ Re-checked 15 Dec 2026 — groups 2 and 3 are asking for photographs that are no longer on the site
+>
+> `scripts/build_image_inventory.mjs` catalogued every image on the deployed site and matched it against
+> the manifest. **All seven photographs in groups 2 and 3 are in the unused pool** — `room-open-to-bamboo`,
+> `room-hanging-chair-view`, `hanging-chair-forest-deck`, `bungalow-exterior-palms`, `tiger-pair-profile`,
+> `leopard-on-rock` and `melanistic-leopard` appear on no page of `/`, `/mahua-vann` or `/mahua-tola`. They
+> left when the 26 August restructure replaced the property pages' chapters. **Do not spend time sourcing
+> them** unless the photographs themselves come back.
+>
+> **Group 5 below replaces group 3** and is the only room-photograph ask that is currently true. Group 1
+> stays closed; **group 4 is still live and still accurate** — all five are on the site, all five still
+> hand-cropped, four of the five still under the Retina width.
+>
+> Both groups were written when those files *were* on the site, so neither was wrong when written. This is
+> what a list of owed assets does if the pages beneath it change and nobody re-measures.
+
+**Group 1 is closed** — you delivered it within hours on 17 Aug. ~~Groups 2 and 3 apply to the site as it
+ships today.~~ **Groups 2 and 3 are retired, see the banner above.** **Group 4 applies only to
+`feat/home-v2`** and its descendants (`feat/journal-and-mobile`, `Evolve-Dev`) — the restructured home page
+— and is worth nothing if that branch is not the one you keep. **Group 5 is the current room ask.**
 
 Nothing here is broken today on an ordinary laptop at 100% zoom, which is what you test on. Each row is a
 photograph the page has grown large enough to outrun — either on a high-resolution screen (a Mac, an iPad,
@@ -75,7 +93,9 @@ frame from that shoot rather than more darkening.
 
 ---
 
-## Group 2 — the three forest cats
+## ~~Group 2 — the three forest cats~~ — **RETIRED 15 Dec 2026, none of these is on the site**
+
+**All three are in the unused pool** and appear on no page. Kept for the same reason as group 3.
 
 `03 · The Forest`. When the photograph boards were rebuilt on 14 August they gained a one-column state that
 can draw a plate roughly twice its old size, and these three cannot fill it on a high-resolution screen.
@@ -90,7 +110,10 @@ Between 22% and 46% short at the moment, on a Retina screen only.
 
 ---
 
-## Group 3 — the four room photographs
+## ~~Group 3 — the four room photographs~~ — **RETIRED 15 Dec 2026, none of these is on the site**
+
+**Superseded by group 5.** All four are in the unused pool; the rooms chapters draw different files
+entirely. Kept rather than deleted so that nobody re-derives the same ask from the same stale reading.
 
 `05 · The Rooms`, same cause as group 2.
 
@@ -102,6 +125,29 @@ Between 22% and 46% short at the moment, on a Retina screen only.
 | `bungalow-exterior-palms` | 1440 × 1080 | ~2,600px |
 
 ---
+
+## Group 5 — the three room photographs that are actually on the site — **added 15 Dec 2026**
+
+This replaces group 3. Measured, not estimated: `scripts/build_image_inventory.mjs` records the size of
+each file and the size the page draws it at, and these three are drawn **wider than the file itself**, which
+is the one case where a photograph is soft on an ordinary laptop at 100% zoom rather than only on a Retina
+screen.
+
+| Photograph | Room | Have | Drawn at | Need |
+|---|---|---|---|---|
+| `vann-room-deluxe` | Vann, Deluxe | **762 × 508** | 1008 × 668 | **~2,000px wide**, uncropped |
+| `tola-room-deluxe` | Tola, Deluxe | **762 × 508** | 1008 × 654 | ~2,000px |
+| `tola-room-suite` | Tola, Suite | **762 × 508** | 1008 × 654 | ~2,000px |
+
+The other four room photographs are fine and need nothing: `vann-room-cottage-plain` (1184 × 789),
+`suite-tiger-painting` (1440 × 961), `tola-room-super-deluxe` (1440 × 960) and `tola-room-family`
+(1440 × 2160).
+
+**There is a second ask here that is not about resolution, and it may matter more.** Each room type has
+exactly **one** photograph, and the click-to-expand gallery shows that same file again at a larger size
+rather than a second view of the room. For a lodge where the room *is* the product, one frame per room type
+is thin. If you have two or three more of each — the bed, the bathroom, the view from the veranda — the
+gallery already exists to hold them and no new code is needed.
 
 ## Group 4 — five photographs for the Experiences cards — **`feat/home-v2` only**
 
@@ -147,15 +193,21 @@ be a duplicate of one we already have — both of which have happened before.
 
 ## Priority, if you can only do some
 
-**Group 1 is closed.** What remains, in order:
+**Group 1 is closed. Groups 2 and 3 are retired — the photographs left the site.** Rewritten 15 Dec 2026
+against what is actually deployed. What remains, in order:
 
-1. **Group 3, the rooms** — the largest photographs on two property pages, and the biggest visible shortfall.
-   These ship on the live site today.
-2. **Group 2, the cats** — real, but only shows on a high-resolution screen. Also live today.
-3. **Group 4, the Experiences cards** — only if you keep the restructured home page. Sharp on your screen
-   as it stands; the ask buys back the two-thirds of each frame the hand-cropping throws away.
+1. **Group 5, the three room photographs** — the only ones on the site that are drawn *wider than the file*,
+   so the only ones soft on an ordinary laptop rather than only on a Retina screen.
+2. **More than one photograph per room type**, in group 5's second half. Not a resolution problem, and
+   probably the bigger win: the gallery to show them in already exists.
+3. **Group 4, the Experiences cards** — Sharp on your screen as it stands; the ask buys back the two-thirds
+   of each frame the hand-cropping throws away.
 4. The DPR-2 half of group 1, which only matters on a Retina or scaled screen and which you would get for
    free if any of the above is exported from camera originals at ~2,700px.
+
+**Re-check this list before chasing any of it** — `node scripts/build_image_inventory.mjs` says in one
+command which photographs are on the site and how large each is drawn. Groups 2 and 3 sat here for four
+months asking for files that had already left the pages.
 
 **And one ruling rather than a file: the safari card's photograph changed**, for the consent reason in group
 4. That one needs a decision from you, not an export.

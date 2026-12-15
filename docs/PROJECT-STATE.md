@@ -1,7 +1,49 @@
-# Project state — 24 September 2026
+# Project state — 15 December 2026
 
 Written as a handoff so no context is lost when a session is compacted. **Read this second**, after
 `CLAUDE.md`.
+
+## ⚠ FIRST: THE TEST SUITE DOES NOT RUN, AND IT IS NOT THE TESTS (15 DEC 2026)
+
+All 46 files fail at their first `describe()` with `Cannot read properties of undefined (reading 'config')`.
+**Reproduced with a two-line test in a clean root** — no project config, no jsdom, no setup file — so it is
+the Vitest installation, not this repository. Ruled out: lockfile drift, the jest-dom setup, the transform
+cache. The one thing that changed is **Node, 24.13.1 → 24.22.1**, since 501/501 last passed in September.
+`npm test` carries `--passWithNoTests`, so **read the failure count, not the exit code.** Full detail and
+the order to try fixes in: `CLAUDE.md`'s Tests row. Nothing shipped on 15 Dec is imported by any test.
+
+## 🖼 EVERY IMAGE ON THE SITE, FOR THE CLIENT TO REVIEW (15 DEC 2026, `Evolve-Dev`)
+
+Yagya asked for a browsable folder of every image on the website plus a spreadsheet of placements and links,
+so the Mahua Resorts team can say which photographs to replace. Two new scripts, committed as `55c5e11`:
+
+```bash
+npm run build                                 # the rig walks the export, not a dev server
+node scripts/build_image_inventory.mjs        # folder, grouped by page and chapter, + inventory.json
+python scripts/build_image_inventory_xlsx.py  # the spreadsheet, with two blank columns for them
+```
+
+Output is **gitignored** (`Mahua-Website-Images/`, ~9 MB of pictures already tracked in `public/media`) and
+regenerates in one command, so it is never stale for long. **Placement is read off the rendered page**: each
+chapter prints its own eyebrow ("05", "Experiences"), which is how the client names sections; the `<h2>`
+beneath is display copy and useless as a folder name.
+
+**Three findings came out of it, and the first changes what Yagya should be chasing:**
+
+1. **`docs/OWED-ORIGINALS.md` groups 2 and 3 were asking for seven photographs that are no longer on the
+   site** — all seven are in the unused pool, having left with the 26 August restructure. That document now
+   carries a dated banner, both groups are struck through, and **group 5 is the current, measured ask**:
+   `vann-room-deluxe`, `tola-room-deluxe` and `tola-room-suite` are **762 × 508 drawn at 1008px wide**, the
+   only photographs on the site rendered wider than their own file. Group 4 was re-checked and still holds.
+2. **Each room type has exactly one photograph**, and the click-to-expand gallery re-shows that same file
+   larger rather than a second view. For a lodge, thin — and the gallery to hold more already exists.
+   Recorded as group 5's second half; **probably the bigger win of the two.**
+3. **Six chapters carry no photograph at all** — both park maps (a drawing), both forest/reserve chapters
+   (type), both Written About bands (the reviews widget). Listed on its own tab so nobody hunts for them.
+
+Counts reconcile against the static HTML, which carries every image whether or not the browser fetched it:
+**Home 17, Vann 11 + one menu tile, Tola 12 — 25 distinct of the manifest's 59, leaving 34 curated and
+unplaced.** That pool is the first place to look for a replacement needing no new photography.
 
 ## 🆕 THE HOSTING PARTNER, AND THE TWO BRANCHES THEY CREATED (23-24 SEP 2026)
 
