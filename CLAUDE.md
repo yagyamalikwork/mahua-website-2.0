@@ -93,7 +93,7 @@ changes a pixel of the site.** They exist for the client's new hosting partner, 
 | | What it is |
 |---|---|
 | **`Evolve-Dev`** | **The source, and where every new client request now goes** — the client's own instruction, 23 Sep. Branched from `feat/journal-and-mobile` at `9d0399b`, so the page is identical to it. The one real difference is `next.config.ts`: `output: "export"` + `trailingSlash` + `images.unoptimized`, so `npm run build` writes `out/` — plain HTML/CSS/JS with no server. **Do not port those three lines to any other branch**; `feat/journal-and-mobile` is what Vercel serves and must keep building the normal way. `app/robots.ts` also gained `export const dynamic = "force-static"`, which declares what was already true and changes nothing on Vercel. |
-| **`Evolve-Dev-static`** | **An orphan branch holding the BUILT SITE and nothing else** — 745 files, 48.2 MB, no source, no history, no config. It exists so *Code → Download ZIP* gives a folder that is ready to serve, plus a `web.config` for IIS and a `README.md` written for their engineers. Regenerate it by rebuilding `Evolve-Dev` and copying `out/` over it. |
+| **`Evolve-Dev-static`** | **An orphan branch holding the BUILT SITE and nothing else** — 745 files, 48.4 MB (rebuilt 25 Dec 2026 with the new park maps), no source, no history, no config. It exists so *Code → Download ZIP* gives a folder that is ready to serve, plus a `web.config` for IIS and a `README.md` written for their engineers. Regenerate it by rebuilding `Evolve-Dev` and copying `out/` over it. |
 
 **The lesson that created the second one:** the partner was pointed at `Evolve-Dev`, saw `.ts` files, and
 replied that TypeScript would not run on their .NET stack. They were right about what they were looking at

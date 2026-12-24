@@ -10,8 +10,11 @@ Written as a handoff so no context is lost when a session is compacted. **Read t
 1. One whole-branch review ran, covering Tasks 6e–6j. Task 6e had never had a review of its own. The verdict
    was "with fixes": 0 critical, 4 important, 13 minor, and nothing that changed a pixel of either map.
 2. One fix wave followed (`docs/DECISIONS.md` §24.6).
-3. The work was committed and pushed on `Evolve-Dev`.
-4. `Evolve-Dev-static` was rebuilt from it.
+3. The work was committed and pushed on `Evolve-Dev` as `014c814`.
+4. `Evolve-Dev-static` was rebuilt from it as `66ef584`: still 745 files, now 48.4 MB.
+5. The drop-ins were zipped for the partner at `H:\Mahua-Vann\Mahua map drop-ins for the hosting partner - 25
+   Dec 2026.zip`, outside the repository. It holds the two map sections and a `README.txt` carrying the four
+   Tola text edits.
 
 The full story, the method and every ruling are in **`docs/DECISIONS.md` §24**. The blocks below, from 21 to
 24 Dec, are kept for their reasoning; anything in them that says "uncommitted", "on hold" or "ask him if
