@@ -23,15 +23,15 @@ site touches it.
 
 | Type | Files | Size |
 |---|---:|---:|
-| HTML | 6 | 793 KB |
+| HTML | 6 | 893 KB |
 | CSS | 1 | 64 KB |
 | JavaScript | 16 | 774 KB |
 | Images (`.avif`, `.webp`, `.jpg`, `.png`) | 680 | 43.9 MB |
 | Fonts (`.woff2`) | 10 | 261 KB |
 | Video (`.mp4`) | 2 | 1.3 MB |
-| Data (`.txt`, used for page-to-page navigation) | 28 | 1.1 MB |
+| Data (`.txt`, used for page-to-page navigation) | 28 | 1.3 MB |
 | Icons (`.ico`) | 2 | 3 KB |
-| **Total** | **745** | **48.2 MB** |
+| **Total** | **745** | **48.4 MB** |
 
 Each photograph exists at eight sizes so a phone downloads a small one. A visitor loads roughly
 670 KB on a phone and 970 KB on a desktop — not the whole folder.
