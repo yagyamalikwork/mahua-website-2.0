@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Per-task scratch (probes, ledgers, evidence), git-ignored and never shipped.
+    ".superpowers/**",
   ]),
 ]);
 

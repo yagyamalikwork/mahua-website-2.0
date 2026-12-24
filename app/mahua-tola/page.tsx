@@ -5,7 +5,7 @@ import { TOLA_BAR, TOLA_CHAPTERS, TOLA_COPY } from "@/content/mahua-tola";
 export const metadata: Metadata = {
   title: "Mahua Tola, Tadoba — Mahua Resorts",
   description:
-    "Mahua Tola: five kilometres from Kolara Gate at Tadoba-Andhari Tiger Reserve. Rooms, dining, safaris and how to reach us.",
+    "Mahua Tola: seven kilometres from Kolara Gate at Tadoba-Andhari Tiger Reserve. Rooms, dining, safaris and how to reach us.",
 };
 
 export default function MahuaTolaPage() {

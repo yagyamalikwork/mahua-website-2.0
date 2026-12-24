@@ -1,16 +1,233 @@
-# Project state — 15 December 2026
+# Project state — 25 December 2026
 
 Written as a handoff so no context is lost when a session is compacted. **Read this second**, after
 `CLAUDE.md`.
 
-## ⚠ FIRST: THE TEST SUITE DOES NOT RUN, AND IT IS NOT THE TESTS (15 DEC 2026)
+## 🗺 FIRST: THE PARK MAPS ARE FINAL, COMMITTED AND PUSHED (25 DEC 2026)
 
-All 46 files fail at their first `describe()` with `Cannot read properties of undefined (reading 'config')`.
-**Reproduced with a two-line test in a clean root** — no project config, no jsdom, no setup file — so it is
-the Vitest installation, not this repository. Ruled out: lockfile drift, the jest-dom setup, the transform
-cache. The one thing that changed is **Node, 24.13.1 → 24.22.1**, since 501/501 last passed in September.
-`npm test` carries `--passWithNoTests`, so **read the failure count, not the exit code.** Full detail and
-the order to try fixes in: `CLAUDE.md`'s Tests row. Nothing shipped on 15 Dec is imported by any test.
+**25 Dec: *"the maps are final and the Mahua team loved them."*** The work was held uncommitted from 21 to
+25 Dec by his rule. Then:
+1. One whole-branch review ran, covering Tasks 6e–6j. Task 6e had never had a review of its own. The verdict
+   was "with fixes": 0 critical, 4 important, 13 minor, and nothing that changed a pixel of either map.
+2. One fix wave followed (`docs/DECISIONS.md` §24.6).
+3. The work was committed and pushed on `Evolve-Dev`.
+4. `Evolve-Dev-static` was rebuilt from it.
+
+The full story, the method and every ruling are in **`docs/DECISIONS.md` §24**. The blocks below, from 21 to
+24 Dec, are kept for their reasoning; anything in them that says "uncommitted", "on hold" or "ask him if
+final" is history.
+
+**Still owed:**
+- **To the hosting partner:** the two map drop-ins plus four plain-text Tola edits (§24.5). **mahuaresorts.com
+  shows the old maps until the partner applies them**, because no branch here deploys that site.
+- **To the client, later by his ruling:** a high-definition PNG of the maps, with SEO/SEM tagging.
+- **Accepted as seen, not fixed:**
+  - Tola's key shows "Town" on phones and tablets, where Chimur's name is hidden;
+  - Vann's small-screen items ("Leave Vann as it is").
+
+## The park maps, 21-24 Dec 2026 (history: how they got to final)
+
+**24 Dec, evening: the Mahua team's "final changes" are built (Tasks 6h, 6i, 6j), and the pictures are with
+him.** He met the team on 24 Dec. The meeting notes are in `H:\Mahua-Vann\Maps for Mahua team - 24 Dec 2026
+(Madnapur)\`. His list, in short:
+- **Both maps:** the heading is **"Our Coordinates"**, with a capital C. Core gates are **squares** and buffer
+  gates are **triangles**. The legend explains both, so no gate name says "Core" or "Buffer".
+- **Vann:**
+  - Khawasa Gate is nudged off the NH 44 line, by 0.76 km into the park. That is the smallest move that
+    clears the line from `lg` up. Its name moved to the left.
+  - Jamtara, Karmajhiri and Turia are core (squares); Teliya, Khawasa, Masurnala and Rukhad are buffer.
+  - Tikadi Gate is removed.
+  - The Maharashtra note keeps only "Khursapar · Sillari · Chorbahuli".
+- **Tola:**
+  - It is redrawn over the team's map, with all **19 gates** at the positions where the team's map draws them.
+    Each gate has a leader line to its name, as on their map.
+  - Core names are a size larger than buffer names.
+  - The five core zones are named inside their boundaries (Tadoba, Kolara, Moharli, Karwa, Kolsa), and the
+    boundaries are drawn as cream lines.
+  - Khutwanda and Chouradeo are removed.
+  - The lodge is the flower plus "Mahua Tola" in a box **outside** the park, with an arrow to its spot by
+    Madnapur. This was his popup ruling.
+
+**His popup rulings, 24 Dec:**
+- the lodge box with an arrow: **yes**;
+- the Pangadi Aswal Chuha buffer gate: **keep it** (*"only remove the gates I have mentioned to you do not
+  remove anything else"*);
+- **a high-definition PNG of the maps with SEO/SEM tagging is OWED LATER** (*"no need for this now, make a
+  note and will get this done later"*).
+
+**Facts to tell him, and decisions made on his behalf:**
+- **Tola's gates sit where the team's map draws them, not on the official pins.** That keeps every gate on
+  the correct side of the drawn zone lines. The lodge stays on its own pin.
+- **The fit was redone.** The official "Navegaon" pin turned out to be the Navegaon & Ramdegi *buffer* gate
+  at the reserve's north tip. Pairing it with that icon took the worst residual from 3.92 km to 0.93 km
+  (Zari). Tola's fit ceiling is now 1.0 km, which supersedes the `maxResidualKm: 4` bullet below. The scale
+  is 7.381 units/km.
+- **The team's zone lines enclose six areas, not five.** The sixth is a ~10 km² pocket of Tadoba, unnamed on
+  their map, and unnamed on ours.
+- **Madnapur keeps our spelling.** The team's map spells it "Madhapur".
+- **On phones and tablets every gate's mark shows, but not every name:**
+  - phones name 10: the five core gates, Madnapur, the lodge, and the NH 353E, Chimur and north labels;
+  - tablets (640 px and up) also name nine buffer gates and the Karwa and Kolsa zones;
+  - laptops name everything.
+  - Six marks are nudged slightly on phones only, so two triangles never touch. This is ordinary map
+    generalisation, and the marks are exact from `lg` up.
+- **Vann:**
+  - Vann's map was otherwise unchanged by this round.
+  - **One question about Vann is put to him:** its lodge name has always been drawn across the NH 44 line. On
+    a laptop the line runs between "Mahua" and "Vann", the same as in the approved 23 Dec picture. At tablet
+    and small-laptop widths it crosses the letters.
+  - On phones and tablets Vann also drops Jamtara and Khawasa entirely, both mark and name. This predates
+    this round.
+
+**Checks:**
+- Each task had its own review. 6j had two fix rounds:
+  - tablet names were added, after a reviewer found that the live stylesheet *does* have a `sm:` reveal;
+  - check_maps now tests names against every arrow;
+  - the " Gate" word moved into the copy.
+- vitest **622/622 in 49 files**, tsc 0, lint 0 errors.
+- check_maps passes on both maps at 390, 640, 768, 1024, 1280, 1366, 1440 and 1920.
+- Density: tola-where 26.6%, vann-where 34.0%.
+- Drop-ins: 0 classes missing against the live stylesheet.
+- Vann's art hash is unchanged since 6h, and Vann is pixel-identical through 6i and 6j.
+
+**Pictures:** `H:\Mahua-Vann\Maps for Mahua team - 24 Dec 2026 (final round)\`: both maps on a laptop, as a
+close-up, on a phone and (new) on a tablet, plus Tola beside the team's map.
+
+**His popup answers (24 Dec, final round):**
+- **"Are both maps final?" → "Hold, team to see first".** He is showing the team these pictures. Nothing is
+  committed.
+- **The Vann tidy-up → "Leave Vann as it is."** This is a ruling; do not raise it again. Vann's lodge name
+  stays across NH 44 at tablet and small-laptop widths, and phones and tablets keep dropping Jamtara and
+  Khawasa. check_maps' dated exception for Vann at 1024 stands under this ruling.
+
+**Next:** when he comes back, ask in a popup "Are both maps final?" (if he has not said), then follow "How to
+resume" below.
+
+*Below: the earlier 24 Dec state (Tasks 6f and 6g), kept for its reasoning. **Superseded by the block
+above**: the 4 km fit ceiling, "every gate mark sits on its official pin", the 8-gate phone list, the
+"National park entry gate" legend entry, and "Our coordinates" in lower case.*
+
+**24 Dec, afternoon: the Mahua team's feedback is applied, and the pictures are with him.** The team *"loved the maps
+just have a few changes"*:
+1. **Both maps are now titled "Our coordinates"** (sentence case, his popup ruling). The distance lines
+   survive in each page's hero line and "From the gate" row.
+2. **Tola is redrawn from the team's own map**, `reference/client-art/maps/tadoba-core-and-buffer-map.jpg`
+   (an illustrated Tadoba-Andhari map). His words: *"translocate the attached map, without the naming … and
+   the core should be in dark grey as above dark green and removing the Irai Dam Backwaters."* So the map
+   now shows the whole reserve, buffer included, as a light tint with the **core** darker inside it, and the
+   legend reads Core zone / Buffer zone / National park entry gate / Town. There is **no water** on Tola: the
+   Irai backwaters went at the team's request, and Tadoba Lake went by his popup ruling. This **supersedes
+   the 21 Dec "reserve only, like Pench" ruling** in the bullets below.
+3. **The frame is unchanged** (660 × 484, the live size). Because it now holds the whole buffer, everything
+   inside it draws smaller: 7.30 units/km, against 8.59 before.
+
+**Facts he has been or must be told:**
+- **The team's map is an illustration, not a survey.** Fitted to the official gate pins, it is off by up to
+  3.92 km, at Navegaon; the other seven gates are within 0.36–1.67 km. Tola therefore carries its own fit
+  ceiling, `maxResidualKm: 4`, while Vann keeps 1.5.
+- **Its core and the official outline agree on about 83%** (IoU 0.834). The two edges are a mean of 0.78 km
+  apart, 3.16 km at worst; the worst is the north edge, which the illustration draws 2–3 km south.
+- **Every gate mark sits on its official pin, not where the illustration draws it.** As a result Navegaon,
+  Moharli and Pangadi land in the drawn buffer, 3+ km, ~1 km and ~1.3 km from the drawn core.
+- **Phones and tablets now name 5 of 8 gates:** Madnapur, Kolara, Moharli, Pangadi and Zari. Navegaon,
+  Alizanza and Agarzari · Devada show from `lg` up only.
+
+**Later on 24 Dec he asked for one more change (Task 6g): "From the gate" on the Tola map now reads "Five
+kilometres from Madnapur Gate".**
+- His words: *"only change the line in the Tola map details to 'Five kilometers from Madnapur Gate.'"*
+- The site's British spelling was kept, and there is no full stop, to match the other rows.
+- **The popup ruling was "Only the map details".** The hero line, chapter-01 paragraph, invitation line and
+  meta description keep "seven kilometres from Kolara Gate"; a test guards three of them.
+- Five km is his figure, read as the road distance. Madnapur's official pin is 2.2 km from the lodge in a
+  straight line.
+- **Madnapur now leads Tola's labels (phone priority)** because the row names it, so it shows on phones.
+- To fit there, Madnapur's words hang 1.25 em lower below `lg`, through a new optional field on the map
+  component, `mobileDrop`. It adds no new CSS class, and from `lg` up the map is pixel-identical.
+- Vann is untouched.
+
+**Checks run on 24 Dec:**
+- Tasks 6f and 6g were each reviewed: spec ✅, quality approved, no critical or important findings. There are
+  15 minors deferred to the final review (see the ledger).
+- vitest 566/566; check_maps all pass (Tola 9/9/13/13 labels, Vann 14/14/18/18).
+- Density: tola-where 26.6%, vann-where 34.2%.
+- Vann's art is byte-identical to before.
+
+**Pictures sent to him:**
+- `H:\Mahua-Vann\Maps for Mahua team - 24 Dec 2026\`, made after 6f;
+- `…24 Dec 2026 (Madnapur)\`, made after 6g.
+
+Both include the team's map beside ours. They are made by `map_pictures.mjs` and `side_by_side.mjs`, kept
+beside the ledger. Close-ups hide the heading, because "coordinates" reaches into the map's box at 1440 and
+would show as a stray letter in a crop.
+
+**ON HOLD again (24 Dec, popup):** "Hold, team to see first". He is showing the Mahua team the Madnapur
+pictures.
+
+**Next:** when he comes back, ask him in a popup whether both maps are final, then follow the resume steps below. Step 1 is
+now "apply any further changes"; the base for Tola is the team's map, not the official detailed map.
+
+*Below: the 21 Dec state, kept for its reasoning. Its Tola outline and water bullets are superseded as above.*
+
+**The site is live on mahuaresorts.com** — but as the hosting partner's **ASP.NET MVC re-implementation** of
+our export (IIS, jQuery, Google Tag Manager, our stylesheet at `/_next/static/chunks/style.css` pretty-printed
+and partner-edited, our JavaScript unused, indexing ON). So a change reaches it only as **drop-in HTML** that
+uses classes already in that stylesheet; it does not deploy from any branch here.
+
+**What Yagya asked (21 Dec), after reviewing the property-page maps with the Mahua team:** highways marked with
+where they lead; every forest gate accurate (except Khutwanda — the team: *"It's not very important"*); the
+Mahua emblem on the resort's true location; accurate scale and markings; same colours and style. **And: *"Make
+sure you don't update the github repo and branch untill the maps are finalized."*** Nothing is committed.
+
+**Where it stands — everything below is in `Evolve-Dev`'s working tree only (HEAD `01f4e41`):**
+
+- **Mahua Vann (Pench) — APPROVED: *"Do not make any changes to the Mahua Vann map its perfectly good."*** Re-traced
+  from the official MP signboard, georeferenced (homography → affine to Turia/Jamtara/Khawasa/Teliya, residuals
+  ≤ 0.69 km), true scale, NH 44 with "To Seoni · Jabalpur" / "To Nagpur", eight gates, the Maharashtra-side
+  pointer, flower on his Google pin. Jamtara and Karmajhiri marks nudged ~0.4 km so names don't overprint.
+- **Mahua Tola (Tadoba) — "Looks better", ON HOLD for the team's feedback.** It took three tries, and the
+  third is what he liked. A true-scale re-trace came out portrait and 1.35 screens tall (*"very big … spoiling
+  the aesthetics"*); a compact version broke non-negotiable #8 (64 % empty); the smallest size that kept #8 was
+  still 1.22 screens. He then ruled: *"The size needs to be the one that is live now on mahuaresorts.com …
+  just need more accurate outline and remove the golden lines and accurate markings … rather [than] building
+  a completely new one."* **What's in the tree now is the live map's exact frame** (660 × 484, the 2/10 grid,
+  section 871 px at 1440×900 — the live one is ~871) **with its contents redrawn to true scale** from the
+  official detailed map: the reserve as one tint plus water, like Pench (his ruling — the official map has no
+  buffer boundary); **no road lines at all** (his ruling — NH 353E is an edge label with a north arrow); the
+  nine gates from his gates map at their official pins; Chimur; Tadoba Lake; Irai Dam backwaters; 10 km scale;
+  safari zones, Khutwanda and the extra villages removed. Density 25.1 %.
+- **Copy (his ruling):** Tola is **"Seven kilometres from Kolara Gate"** (official pins: 7.0 km straight line;
+  Madnapur is nearest at 2.2 km, he kept Kolara). Changed in the hero line, intro, map heading (since 24 Dec "Our coordinates" on both maps), "From the gate",
+  invitation line and meta description. Vann's "five kilometres from Turia" stands (4.2–4.6 km).
+- **Things he has been told and accepted for now:** phones hide Alizanza, Madnapur, Tadoba Lake and Chimur on
+  the Tola map; on a laptop the booking bar covers the Tola map's foot (Zari, the scale bar) until you scroll —
+  the live map does the same; Madnapur's mark sits just beside the flower (they really are 2.2 km apart).
+
+**How to see it:** `npm run build`, then `node scripts/serve_out.mjs --port 3100`, then
+`/mahua-vann/#vann-where` and `/mahua-tola/#tola-where`. Kill the server afterwards with `taskkill /F /T /PID`.
+
+**Done, 25 Dec.** The resume steps that stood here (popup "Are both maps final?", the whole-branch review,
+one fix wave, Task 7) are all complete; `docs/DECISIONS.md` §24 is the record. The plan's ledger stays
+git-ignored at `.superpowers/sdd/2026-12-21-property-maps-accuracy/progress.md`, with every brief, report,
+rejected arm and screenshot beside it. The pre-commit backup is
+`H:\Mahua-Vann\website-mahua2.0-maps-wip-2026-12-24-final-round.zip`, outside the repository.
+
+**Changing a map later:**
+- Change `scripts/build_map.mjs` or the copy, never the generated `lib/*-map-art.ts`.
+- Then `npm run build`, `node scripts/serve_out.mjs --port 3100` and `node scripts/check_maps.mjs --port 3100
+  --out <dir>`.
+- Then send the partner fresh drop-ins from `node scripts/export_map_drop_ins.mjs --stylesheet <file> --out
+  <dir>`. Download the live stylesheet with `curl` first, because Node's fetch to mahuaresorts.com times out
+  on this machine. The run must report 0 missing classes.
+
+The source maps are in `reference/client-art/maps/`.
+
+## ⚠ THE TEST SUITE RUNS — FROM POWERSHELL (corrected 21 DEC 2026)
+
+On 15 Dec this section said the suite did not run on this machine and blamed a Node upgrade. **That was
+wrong.** Run from a Git Bash `/h/...` working directory, every file fails at `describe()` with `Cannot read
+properties of undefined (reading 'config')`; run from PowerShell at `H:\Mahua-Vann\website-mahua2.0` with the
+same Node 24.22.1, it passes — **619/619 in 49 files** on `Evolve-Dev` (25 Dec, after the park maps' final fix wave, which removed three tests along with the dead code they covered; 622 after Task 6j on 24 Dec, 555 on 21 Dec). `npm test` carries
+`--passWithNoTests`, so **read the failure count, not the exit code.**
 
 ## 🖼 EVERY IMAGE ON THE SITE, FOR THE CLIENT TO REVIEW (15 DEC 2026, `Evolve-Dev`)
 

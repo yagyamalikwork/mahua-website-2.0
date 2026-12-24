@@ -310,7 +310,7 @@ export const HOME = {
         {
           name: "Mahua Tola",
           place: "Tadoba-Andhari, Maharashtra",
-          gate: "Five kilometres from Kolara Gate",
+          gate: "Seven kilometres from Kolara Gate",
           rooms: "Fourteen rooms",
           body:
             "Set along the seasonal Hattinala river, where three new river-facing machaans look " +

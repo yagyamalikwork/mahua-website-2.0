@@ -9,6 +9,10 @@ restructured Vann and Tola pages with the Tripadvisor widget. **That version is 
 (mahua-resorts.vercel.app) still shows the older version, so some text there is different from this file.
 Phone and laptop show exactly the same words, so one document covers both.
 
+**Updated 25 December 2026** for the two rebuilt park maps (both now headed "Our Coordinates") and for Mahua
+Tola's distance, which is now "seven kilometres from Kolara Gate" everywhere except the map's own "From the
+gate" row.
+
 ---
 
 ## Before you start
@@ -406,22 +410,25 @@ wheel turning for generations. Guests are welcome to sit down at one.
 
 *The park map drawn in cream, with a small column of words beside it.*
 
-**Heading:** Five kilometres from the gate
-*Soft word: gate*
+**Heading:** Our Coordinates
+*Soft word: Coordinates*
 
 **Getting there:**
 - **By air or train:** Nagpur, then by road to Khawasa
 - **By road:** Khawasa Bus Stop, 8 km
 - **From the gate:** Five kilometres from Turia Gate
 
-**Map key:** Core area · Buffer zone · Water · Main road · Park entry gate · Village
+**Map key:** Tiger reserve · Water · National highway · Core zone gate · Buffer zone gate · Town
 
-**Place names on the map.** These are copied from the original map artwork. Change one only to correct a
-spelling. On phones some names are hidden so they don't overlap.
-- **Gates:** Turia Gate, Karmajhiri Gate, Jamtara Gate
-- **Water:** Pench Reservoir, Pench River, Totlah Doh Dam
-- **Villages:** Halal, Tikari, Ghumtara, Chindia, Alhatta, Payorthadi, Pulpuldoh, Kurai
-- **Roads:** Towards Seoni, Jabalpur · Towards Nagpur
+**Place names on the map.** Since 21 December 2026 the map is traced from the official Pench maps, so these
+names are the official ones. Change one only to correct a spelling. On phones some names are hidden so they
+don't overlap.
+- **Core zone gates (squares):** Turia Gate, Karmajhiri Gate, Jamtara Gate
+- **Buffer zone gates (triangles):** Teliya Gate, Khawasa Gate, Masurnala Gate, Rukhad Gate
+- **Roads:** To Seoni · Jabalpur · NH 44 · To Nagpur
+- **Pointer at the edge:** Pench, Maharashtra side — Khursapar · Sillari · Chorbahuli
+- **Town:** Kurai
+- **Water:** Pench River, Totladoh Reservoir
 - **The lodge (marked with the Mahua flower):** Mahua Vann
 
 ### 02 · The Rooms
@@ -539,7 +546,7 @@ it. Write to us, or call — we will do the rest.
 
 **Browser tab / Google title:** Mahua Tola, Tadoba — Mahua Resorts
 
-**Google description:** Mahua Tola: five kilometres from Kolara Gate at Tadoba-Andhari Tiger Reserve. Rooms,
+**Google description:** Mahua Tola: seven kilometres from Kolara Gate at Tadoba-Andhari Tiger Reserve. Rooms,
 dining, safaris and how to reach us.
 
 ### Opening screen (full photograph)
@@ -547,7 +554,7 @@ dining, safaris and how to reach us.
 **Headline:** Tadoba, raw and close to the gate
 *Tight: large type over a photograph.*
 
-**Line under it:** Mahua Tola — on the Hattinala river, five kilometres from Kolara Gate.
+**Line under it:** Mahua Tola — on the Hattinala river, seven kilometres from Kolara Gate.
 
 **Scroll prompt:** Discover the lodge
 
@@ -561,7 +568,7 @@ dining, safaris and how to reach us.
 *Soft word: densest*
 
 **Paragraph 1:**
-Mahua Tola sits at the edge of the Tadoba-Andhari Tiger Reserve, a five-kilometre run from Kolara Gate that
+Mahua Tola sits at the edge of the Tadoba-Andhari Tiger Reserve, a seven-kilometre run from Kolara Gate that
 puts its jeeps at the front of the queue when the barrier lifts. Tadoba carries one of the highest tiger
 densities anywhere in the country, and the drives here are guided by trackers who know this forest's cats by
 name.
@@ -573,25 +580,32 @@ worth the detour.
 
 ### The map (continues section 01, no number of its own)
 
-**Heading:** Five kilometres from Kolara Gate
-*Soft word: Kolara*
+**Heading:** Our Coordinates
+*Soft word: Coordinates*
 
 **Getting there:**
 - **By air or train:** Nagpur, then by road to Chimur
 - **By road:** Chimur, 17 km
-- **From the gate:** Five kilometres from Kolara Gate
+- **From the gate:** Five kilometres from Madnapur Gate
 
-**Map key:** Core area · Buffer zone · Water · Main road · National park entry gate · Village · Safari zone
+*This row alone names Madnapur, by your ruling of 24 December 2026. Every other mention on this page keeps
+"seven kilometres from Kolara Gate".*
 
-**Place names on the map.** These are copied from the original map artwork. Change one only to correct a
-spelling. On phones some names are hidden so they don't overlap.
-- **Gates:** Kolara, Moharli, Nimdela, Ramdegi, Alizanza, Navegaon, Madnapur, Shirkheda, Khutwanda, Junona,
-  Devada Adegaon, Pangadi, Aswal Chuha, Zari, Mamala
-- **Village:** Agarzari
-- **Water:** Tadoba Lake, Pandharpauni Lake, Jamni Lake, Teliya Lake, Irai Dam Backwaters
-- **Safari zones:** Zone 1, Zone 2, Zone 3, Zone 4
-- **Roads:** Chimur · To Umred · To Nagpur · Nagpur to Gadchiroli · Chandrapur
-- **The lodge (marked with the Mahua flower):** Mahua Tola
+**Map key:** Core zone · Buffer zone · Core zone gate · Buffer zone gate · Town
+
+**Place names on the map.** Since 24 December 2026 the map is drawn over the Mahua team's own core-and-buffer
+map, so these are the team's names (except Madnapur, which keeps our spelling). Change one only to correct a
+spelling. Each gate has a short line from its mark to its name. Phones show the core gates and Madnapur;
+tablets add most buffer gates and two zones; laptops show every name.
+- **Core zone gates (squares, slightly larger type):** Kolara Gate, Navegaon Gate, Moharli Gate, Pangadi Gate,
+  Zari Gate
+- **Buffer zone gates (triangles):** Madnapur Gate, Navegaon & Ramdegi Gate, Nimdhale Gate, Alizanza Gate,
+  Belara Gate, Palasgaon Gate, Shirkada Gate, Pangadi Aswal Chuha Gate, Samanth Gate, Keslaghat Gate, Peth
+  Zari Gate, Mamla Gate, Agarzari & Dewada Adegaon Gate, Junona Gate
+- **Core zones (names only, inside their boundaries):** Tadoba, Kolara, Moharli, Karwa, Kolsa
+- **Road:** NH 353E · To Umred, Nagpur
+- **Town:** Chimur
+- **The lodge (the Mahua flower, in a box with an arrow to the lodge):** Mahua Tola
 
 ### 02 · The Rooms
 
@@ -663,7 +677,7 @@ Tripadvisor reviews widget, as you asked on 26 August.*
 *Soft word: Tola*
 
 **Text:**
-Kolara Gate is five kilometres away, close enough that the tigers of Tadoba are almost part of the address.
+Kolara Gate is seven kilometres away, close enough that the tigers of Tadoba are almost part of the address.
 Write to us, or call, and we will take it from there.
 
 **Button:** Book Mahua Tola *(opens the booking engine)*
@@ -744,7 +758,7 @@ the brand record disagree), and the eco park's size in acres.
 These are stored with the website's words but do not appear on any page today. They're listed so they
 don't surprise anyone later.
 
-- **Home, lodge panels:** each lodge also has a stored gate line ("Five kilometres from Turia Gate" / "Five
+- **Home, lodge panels:** each lodge also has a stored gate line ("Five kilometres from Turia Gate" / "Seven
   kilometres from Kolara Gate") and a room count ("Twenty-six rooms" / "**Fourteen** rooms"). These are
   left over from an earlier design, and **"Fourteen" is out of date** (it is eleven). They should be deleted
   so nobody brings them back by mistake.

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { media } from "@/lib/media";
+import { placePoint } from "@/components/sections/PropertyMap";
+import { TOLA_MAP_ART } from "@/lib/tola-map-art";
 import {
   findRepeatedShape,
   PROPERTY_FULL_BLEED_SHAPES,
@@ -167,15 +169,242 @@ describe("TOLA_CHAPTERS", () => {
     }
   });
 
-  it("places every map label inside the artwork", () => {
+  it("places every map label, and the lodge, inside the artwork", () => {
     const map = TOLA_COPY.mapCopy?.["tola-where"];
     expect(map, "no map copy").toBeDefined();
-    for (const l of [...(map?.labels ?? []), map!.lodge]) {
-      expect(l.x, `${l.text} x`).toBeGreaterThanOrEqual(0);
-      expect(l.x, `${l.text} x`).toBeLessThanOrEqual(1);
-      expect(l.y, `${l.text} y`).toBeGreaterThanOrEqual(0);
-      expect(l.y, `${l.text} y`).toBeLessThanOrEqual(1);
+    for (const l of [...map!.labels, map!.lodge]) {
+      const { x, y } = placePoint(l, TOLA_MAP_ART);
+      expect(x, `${l.text} x`).toBeGreaterThanOrEqual(0);
+      expect(x, `${l.text} x`).toBeLessThanOrEqual(1);
+      expect(y, `${l.text} y`).toBeGreaterThanOrEqual(0);
+      expect(y, `${l.text} y`).toBeLessThanOrEqual(1);
     }
+  });
+
+  // Was eight gates, at latitude/longitude pins, until 24 Dec 2026: the Mahua
+  // team asked for every gate on their own map, less the two the client removed.
+  it("marks the nineteen gates of the Mahua team's map, less Khutwanda and Chouradeo (24 Dec 2026)", () => {
+    const map = TOLA_COPY.mapCopy?.["tola-where"];
+    const gates = map!.labels.filter((l) => l.kind === "gate");
+    expect(gates.map((l) => l.text).sort()).toEqual(
+      [
+        "Agarzari & Dewada Adegaon Gate",
+        "Alizanza Gate",
+        "Belara Gate",
+        "Keslaghat Gate",
+        "Kolara Gate",
+        "Madnapur Gate",
+        "Mamla Gate",
+        "Moharli Gate",
+        "Navegaon & Ramdegi Gate",
+        "Navegaon Gate",
+        "Nimdhale Gate",
+        "Palasgaon Gate",
+        "Pangadi Aswal Chuha Gate",
+        "Pangadi Gate",
+        "Peth Zari Gate",
+        "Samanth Gate",
+        "Shirkada Gate",
+        "Junona Gate",
+        "Zari Gate",
+      ].sort(),
+    );
+    // Each at the point measured off the team's own gate icon, under its own
+    // name, not at a pin: `at` and nothing else.
+    for (const l of gates) {
+      const where = l as { at?: string; lat?: number; lon?: number };
+      expect(where.at, l.text).toBe(l.text);
+      expect(where.lat, l.text).toBeUndefined();
+      expect(where.lon, l.text).toBeUndefined();
+    }
+    // The client: "only remove the gates I have mentioned to you do not
+    // remove anything else". Pangadi Aswal Chuha, beside Pangadi, stays.
+    expect(map!.labels.some((l) => /Khutwanda|Chouradeo/i.test(l.text))).toBe(false);
+    expect(gates.some((l) => l.text === "Pangadi Aswal Chuha Gate")).toBe(true);
+  });
+
+  it("stands every gate's name off its mark on a leader line, as the team's map does (24 Dec 2026)", () => {
+    // "mark the gates the same way it is marked on the reference map, with gate
+    // location-pin followed by line connected/pointed to its respective name".
+    const gates = TOLA_COPY.mapCopy!["tola-where"].labels.filter((l) => l.kind === "gate");
+    for (const l of gates) expect(l.callout, l.text).toBeDefined();
+  });
+
+  it("names the five core gates and Madnapur on a phone, nine more from a tablet up, and the last four from lg up", () => {
+    // Below lg nineteen names cannot fit at a phone's type size. Every mark
+    // shows at every width (scripts/check_maps.mjs); these are the names. A
+    // tablet's nine are the buffer names measured to fit at 640 px (sm), where
+    // the type is largest; the four left are measured not to (24 Dec 2026).
+    const gates = TOLA_COPY.mapCopy!["tola-where"].labels.filter((l) => l.kind === "gate");
+    expect(gates.filter((l) => !l.desktopOnly && !l.fromTablet).map((l) => l.text).sort()).toEqual(
+      ["Kolara Gate", "Madnapur Gate", "Moharli Gate", "Navegaon Gate", "Pangadi Gate", "Zari Gate"],
+    );
+    expect(gates.filter((l) => l.fromTablet).map((l) => l.text).sort()).toEqual(
+      [
+        "Alizanza Gate",
+        "Junona Gate",
+        "Keslaghat Gate",
+        "Mamla Gate",
+        "Nimdhale Gate",
+        "Palasgaon Gate",
+        "Peth Zari Gate",
+        "Samanth Gate",
+        "Shirkada Gate",
+      ],
+    );
+    expect(gates.filter((l) => l.desktopOnly).map((l) => l.text).sort()).toEqual(
+      ["Agarzari & Dewada Adegaon Gate", "Belara Gate", "Navegaon & Ramdegi Gate", "Pangadi Aswal Chuha Gate"],
+    );
+    // Every tablet name is a buffer gate's, on its leader line.
+    for (const l of gates.filter((g) => g.fromTablet)) {
+      expect(l.gate, l.text).toBe("buffer");
+      expect(l.callout, l.text).toBeDefined();
+    }
+  });
+
+  it("gives every name shown below lg its short form in the copy, and only those", () => {
+    // Below lg a name reads without " Gate", the copy says how (`short`), and
+    // the rest of the name shows from lg up. No component carries the word.
+    const gates = TOLA_COPY.mapCopy!["tola-where"].labels.filter((l) => l.kind === "gate");
+    for (const l of gates) {
+      if (l.desktopOnly) {
+        expect(l.short, l.text).toBeUndefined();
+        continue;
+      }
+      expect(l.short, l.text).toBe(l.text.replace(/ Gate$/, ""));
+      expect(l.text.startsWith(l.short!), l.text).toBe(true);
+    }
+  });
+
+  it("names only the highway, at the map's edge, with no road line or road key (client, 21 Dec 2026)", () => {
+    const map = TOLA_COPY.mapCopy?.["tola-where"];
+    if (!map) throw new Error("no tola-where map copy");
+    expect(map.labels.some((l) => l.kind === "road")).toBe(false);
+    const exits = map.labels.filter((l) => l.kind === "exit");
+    expect(exits.map((l) => [l.text, l.toward])).toEqual([["NH 353E · To Umred, Nagpur", "north"]]);
+    expect(exits[0]).toMatchObject({ at: "NH 353E" });
+    expect(map.legend.some((e) => e.swatch === "road" || e.swatch === "highway")).toBe(false);
+  });
+
+  // Was "keys one reserve tint, like Pench — no core, no buffer (client, 21 Dec
+  // 2026)". The Mahua team's 24 Dec request superseded it: the core darker over
+  // a lighter buffer, as their own map draws them, and no water.
+  it("keys the core and the buffer, and no water (the Mahua team, 24 Dec 2026)", () => {
+    const map = TOLA_COPY.mapCopy?.["tola-where"];
+    if (!map) throw new Error("no tola-where map copy");
+    expect(map.legend.map((e) => [e.swatch, e.text])).toEqual([
+      ["core", "Core zone"],
+      ["park", "Buffer zone"],
+      ["coreGate", "Core zone gate"],
+      ["bufferGate", "Buffer zone gate"],
+      ["town", "Town"],
+    ]);
+    expect(map.scale).toEqual({ km: 10, label: "10 km" });
+  });
+
+  it("titles the map 'Our Coordinates', capital C (the Mahua team, 24 Dec 2026)", () => {
+    expect(TOLA_COPY.mapCopy?.["tola-where"]?.heading).toEqual({ text: "Our Coordinates", dim: "Coordinates" });
+  });
+
+  // The team's map marks five gates "Tourism Gate Core" (orange) and the rest
+  // "Tourism Gate Buffer" (green); the key says which by the mark, a square or
+  // a triangle, so no name says "Core" or "Buffer".
+  it("tiers every gate as the team's map does, and no gate's name says which (the Mahua team, 24 Dec 2026)", () => {
+    const gates = TOLA_COPY.mapCopy!["tola-where"].labels.filter((l) => l.kind === "gate");
+    const names = (tier: string) => gates.filter((l) => l.gate === tier).map((l) => l.text).sort();
+    expect(names("core")).toEqual(["Kolara Gate", "Moharli Gate", "Navegaon Gate", "Pangadi Gate", "Zari Gate"]);
+    expect(names("buffer")).toHaveLength(14);
+    expect(names("core").length + names("buffer").length).toBe(gates.length);
+    for (const l of gates) expect(l.text, l.text).not.toMatch(/core|buffer/i);
+  });
+
+  it("names Madnapur Gate in the map's 'From the gate' row (the client, 24 Dec 2026)", () => {
+    // His words: "only change the line in the Tola map details to 'Five
+    // kilometers from Madnapur Gate.'" Set in British spelling, with no full
+    // stop, like every other row. The five kilometres are his figure, by road.
+    const rows = TOLA_COPY.mapCopy?.["tola-where"]?.gettingThere ?? [];
+    expect(rows.filter((r) => r.label === "From the gate")).toEqual([
+      { label: "From the gate", value: "Five kilometres from Madnapur Gate" },
+    ]);
+  });
+
+  it("puts Madnapur first among its map labels, because that row names it", () => {
+    // Array order is phone priority (`declutterMobile` in PropertyMap.tsx):
+    // the gate the page's getting-there row names leads, as Turia does on Vann.
+    const labels = TOLA_COPY.mapCopy?.["tola-where"]?.labels ?? [];
+    expect(labels[0]?.text).toBe("Madnapur Gate");
+    expect(labels.find((l) => l.kind === "gate")?.text).toBe("Madnapur Gate");
+  });
+
+  it("keeps Kolara in the page's four other mentions — the client ruled 'Only the map details' (24 Dec 2026)", () => {
+    // The hero's sub-line, chapter 01's opening paragraph and the invitation's
+    // line (the fourth, the meta description, lives in app/mahua-tola/page.tsx)
+    // keep "seven kilometres from Kolara Gate" on purpose. A later edit made
+    // for "consistency" with the map's Madnapur row must not change them quietly.
+    expect(TOLA_COPY.heroCopy?.sub).toContain("seven kilometres from Kolara Gate");
+    expect(TOLA_COPY.columnCopy?.["tola-reserve"]?.body.join(" ")).toContain("Kolara Gate");
+    expect(TOLA_COPY.invitationCopy?.["tola-invitation"]?.line).toContain("Kolara Gate is seven kilometres away");
+    for (const s of [
+      TOLA_COPY.heroCopy?.sub ?? "",
+      ...(TOLA_COPY.columnCopy?.["tola-reserve"]?.body ?? []),
+      TOLA_COPY.invitationCopy?.["tola-invitation"]?.line ?? "",
+    ]) {
+      expect(s, s).not.toMatch(/Madnapur/);
+    }
+  });
+
+  // Was "names no zone, no village and no local road on its map" until 24 Dec
+  // 2026, when the Mahua team asked for the core's zones by name (below). No
+  // label is ever called a "Zone": a zone's name is the place's own.
+  it("names no village and no local road on its map, and no label says 'Zone'", () => {
+    const map = TOLA_COPY.mapCopy?.["tola-where"];
+    if (!map) throw new Error("no tola-where map copy");
+    const texts = map.labels.map((l) => l.text);
+    expect(texts.filter((t) => /Zone|Chandrapur|Agarzari$|SH /i.test(t))).toEqual([]);
+    expect(map.labels.filter((l) => l.kind === "town").map((l) => l.text)).toEqual(["Chimur"]);
+    // No water since 24 Dec 2026: the Irai backwaters at the Mahua team's
+    // request, Tadoba Lake by the client's ruling the same day.
+    expect(map.labels.filter((l) => l.kind === "water")).toEqual([]);
+  });
+
+  it("names the core's five zones inside them, and not the unnamed sixth piece (the Mahua team, 24 Dec 2026)", () => {
+    // "no need to for markings just simply write the name of the zone inside
+    // the zone boundary". The zone lines enclose six pieces; the team's map
+    // names five, so this one does. Inside-the-zone is measured in a browser
+    // by scripts/check_maps.mjs; here, the five names, their points, and that
+    // no zone name moves off its point by more than a kilometre (7.4 units).
+    const zones = TOLA_COPY.mapCopy!["tola-where"].labels.filter((l) => l.kind === "zone");
+    expect(zones.map((l) => [l.text, (l as { at?: string }).at])).toEqual([
+      ["Tadoba", "Tadoba zone"],
+      ["Kolara", "Kolara zone"],
+      ["Moharli", "Moharli zone"],
+      ["Karwa", "Karwa zone"],
+      ["Kolsa", "Kolsa zone"],
+    ]);
+    for (const z of zones) {
+      expect(z.gate, z.text).toBeUndefined();
+      expect(z.callout?.phone, z.text).toBeUndefined();
+      expect(Math.hypot(z.callout?.dx ?? 0, z.callout?.dy ?? 0), z.text).toBeLessThan(7.4);
+    }
+    // No zone is wide enough for its name at a phone's type size. From a
+    // tablet up (sm, 640 px, where the type is largest below lg) Karwa and
+    // Kolsa hold theirs with room to spare; Tadoba, Kolara and Moharli hold
+    // theirs nowhere within a kilometre of their points until lg (measured
+    // in a browser, 24 Dec 2026).
+    expect(zones.filter((z) => z.fromTablet).map((z) => z.text)).toEqual(["Karwa", "Kolsa"]);
+    expect(zones.filter((z) => z.desktopOnly).map((z) => z.text)).toEqual(["Tadoba", "Kolara", "Moharli"]);
+  });
+
+  it("sets the lodge in a box off the park, and keeps its pin (the client, 24 Dec 2026: 'Yes, box with an arrow')", () => {
+    const lodge = TOLA_COPY.mapCopy!["tola-where"].lodge;
+    expect(lodge.callout).toBeDefined();
+    // The spot the arrow points to is still the client's own pin.
+    expect([lodge.lat, lodge.lon]).toEqual([20.399008, 79.429495]);
+    // Inside the frame (660 x 484); off the park is measured in a browser.
+    expect(lodge.callout!.x).toBeGreaterThanOrEqual(0);
+    expect(lodge.callout!.y).toBeGreaterThanOrEqual(0);
+    expect(lodge.callout!.x).toBeLessThan(TOLA_MAP_ART.viewBox.width);
+    expect(lodge.callout!.y).toBeLessThan(TOLA_MAP_ART.viewBox.height);
   });
 
   // **"keeps an even number of quiet experiences between each hero" was
@@ -245,10 +474,12 @@ describe("TOLA_CHAPTERS", () => {
     // Kolara Gate…" are technically unequal strings while reading as one
     // description with the nouns swapped, which is the exact complaint this
     // whole redesign exists to answer ("very wordpress and templaty").
-    // `stripGateNames` closes that loophole by normalising both known gate
+    // `stripGateNames` closes that loophole by normalising the known gate
     // names to one token before comparing, so a rewrite that only swaps the
-    // gate back in cannot silently pass this test again.
-    const stripGateNames = (s: string) => s.replace(/Turia Gate/g, "GATE").replace(/Kolara Gate/g, "GATE");
+    // gate back in cannot silently pass this test again. Madnapur Gate joined
+    // them on 24 Dec 2026, when this page's map row began naming it: a rewrite
+    // that swapped Madnapur in would otherwise slip through the same gap.
+    const stripGateNames = (s: string) => s.replace(/(Turia|Kolara|Madnapur) Gate/g, "GATE");
 
     const vannLine = VANN_COPY.invitationCopy?.["vann-invitation"]?.line;
     const tolaLine = TOLA_COPY.invitationCopy?.["tola-invitation"]?.line;

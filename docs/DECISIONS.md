@@ -19,7 +19,7 @@ Each of these was a real decision with a real trade. Do not reopen one without b
 | 3 Aug | **Cream throughout; retire the day-arc** | The scroll-through-a-day colour system forced section heights to be sized by colour ratio instead of content, which is what made the rejected build sparse |
 | 3 Aug | **Creative freedom over the guidelines** | "Keep what is good, rework what is not, invent where neither serves us." Explicitly *not* line-by-line compliance |
 | 4 Aug | **The 1.5 MB budget means initial load, not whole scroll** | It collided with the image density that answered their rejection. 32 photographs cannot fit 1.5 MB. Desktop whole-scroll sits above it and is accepted |
-| 4 Aug | **Both lodges are 5 km from their gate** | Vann from Turia, Tola from Kolara. The sources publish **five different distances** between them and not one is right |
+| 4 Aug | **Both lodges are 5 km from their gate** *(Tola superseded 21 Dec: seven km from Kolara)* | Vann from Turia, Tola from Kolara. The sources publish **five different distances** between them and not one is right |
 | 4 Aug | **The empty-space rule is 45%, not 30%** | The same rig pointed at the client's own chosen reference scored it **58.1% mean empty**, failing 38 of its 45 screens, against our 42.9%. The rule was stricter than the benchmark it existed to chase. 45% is the midpoint they picked |
 | 5 Aug | **Keep the hero sharp, accept the time** | At the smaller tier the hero was drawn at a third of the resolution it needed and shipped visibly blurred. Costs ~750 ms |
 | 5 Aug | **Tripadvisor quotes are interim** | Hard-coded reviews now; the site will be wired to Tripadvisor directly (Plan 5+) for live reviews, ratings and counts |
@@ -72,6 +72,15 @@ Each of these was a real decision with a real trade. Do not reopen one without b
 | 12 Aug | **The Camping Hut is retired — off the site, and its photograph deleted from the pipeline** | *"The Camping Hut is no longer offered."* It was still the fourth room card on `/mahua-tola` and was named in the home page's own rooms copy, while the client's booking engine offered no such room on any of five date ranges sampled across nine months. The id is **deleted** from `CURATION` rather than left curated-but-unused — the rule the two consent rejections already follow, because an id in that manifest is an id a later chapter reaches for by name |
 | 12 Aug | **The Super Deluxe Cottages get the card the Camping Hut had**, and the client supplied the photograph the same day | Three real rooms, on sale every date sampled, and until now invisible: the previous session had recorded, correctly, that no interior photograph of one existed anywhere in the live site's media, so the room could only be named in the intro. That blocker is gone. **Cropped 3:2 → 2.29 before curation** — see §2 #40 for why that was not a taste decision |
 | 12 Aug | **Tola has eleven rooms, not twelve or fourteen** | Settled from his own engine and his confirmation that the hut is retired: 5 Deluxe + 2 Suite + 3 Super Deluxe Cottage + 1 Family Suite. The live site's *twelve* was these eleven plus the hut; the brand record's *fourteen* is these eleven plus three machaans still under construction, which the **home page had been stating in the present tense**. Both sources held half the answer. Corrected in `content/home.ts` and `content/mahua-tola.ts`; still worth his confirmation, since an engine reports what is sellable rather than what is built |
+| 21 Dec | **The park maps are rebuilt from official sources, and nothing is committed until he says "final"** | *"Make sure you don't update the github repo and branch untill the maps are finalized."* He said final on 25 Dec. §24 |
+| 21 Dec | **Tola is SEVEN kilometres from Kolara Gate** (supersedes the 4 Aug "both lodges are 5 km") | The official pins put Kolara 7.0 km from the lodge in a straight line. Madnapur is nearest (2.2 km); he kept Kolara. Vann's five km from Turia stands (4.2–4.6 km) |
+| 21 Dec | **The Tola map keeps the live map's size** (660 × 484) with accurate contents | Three true-scale attempts were too tall or broke #8. *"The size needs to be the one that is live now … rather [than] building a completely new one."* §24.3 |
+| 24 Dec | **Both maps are headed "Our Coordinates"; core gates are squares, buffer gates triangles** | The Mahua team's meeting. The legend says which is which, so no gate name carries "Core" or "Buffer" |
+| 24 Dec | **Tola's map row alone reads "Five kilometres from Madnapur Gate"** | His figure, read as by road. *"Only the map details"*: the hero, intro, closing line and meta description keep Kolara |
+| 24 Dec | **Tola is drawn over the team's own core-and-buffer map: 19 gates on leader lines, zones named, lodge in a box outside the park** | The team's request. Khutwanda and Chouradeo removed; Pangadi Aswal Chuha kept (*"do not remove anything else"*) |
+| 24 Dec | **"Leave Vann as it is"** | He declined a small-screen tidy-up: Vann's name stays across NH 44 at tablet widths, and phones keep dropping Jamtara and Khawasa. Do not raise it again |
+| 24 Dec | **A high-definition PNG of the maps, with SEO/SEM tagging, is owed later** | *"no need for this now, make a note and will get this done later."* |
+| 25 Dec | **The maps are final** | *"the maps are final and the Mahua team loved them."* |
 
 ---
 
@@ -3199,3 +3208,179 @@ ask for it:
   one production build: `/` — checks 1–6 and 8 PASS, check 7 fails cleanly with its corrected message;
   `/mahua-vann` and `/mahua-tola` — **PASS, 0 failures, all 8 checks**, the first genuinely clean run this
   rig has ever produced on a property route.
+
+---
+
+## 24. The property maps, rebuilt from official sources (21-25 Dec 2026, `Evolve-Dev`)
+
+The park maps on `/mahua-vann` and `/mahua-tola` were the old site's schematics: hand-drawn, not to scale, the
+lodge roughly placed. On 21 Dec the client asked for them to be made accurate after reviewing them with the
+Mahua team: highways marked with where they lead; every forest gate accurate except Khutwanda (the team:
+*"It's not very important"*); the Mahua emblem on the resort's true location; accurate scale and markings;
+the same colours and style. **And: *"Make sure you don't update the github repo and branch untill the maps
+are finalized."*** Nothing was committed between 21 and 25 Dec. Each task was checkpointed as a git tree
+object built with a temporary index (no ref, no commit), and every review diffed tree to tree. He said
+*"the maps are final and the Mahua team loved them"* on 25 Dec.
+
+Plan: `docs/superpowers/plans/2026-12-21-property-maps-accuracy.md`; spec beside it in `specs/`. **Both
+describe a portrait Tola map that the client rejected on 21 Dec.** From Task 6e on, the requirements were
+the task briefs and his rulings (§24.3). Ledger, briefs, reports, rejected arms and every screenshot:
+`.superpowers/sdd/2026-12-21-property-maps-accuracy/` (git-ignored).
+
+### 24.1 How a map is made now
+
+`scripts/build_map.mjs` does it from the source images in `reference/client-art/maps/`:
+1. It rectifies each image (a homography from the signboard's four frame corners, for Pench).
+2. It fits an affine transform by least squares to official gate pins (`scripts/lib/georef.mjs`).
+3. It traces the colour classes (`scripts/lib/clean.mjs`) and, for Tola, the zone lines
+   (`scripts/lib/zones.mjs`, Lü–Wang thinning).
+4. It writes the generated `lib/vann-map-art.ts` and `lib/tola-map-art.ts`, typed by `lib/map-art-types.ts`.
+
+`lib/map-projection.mjs` turns latitude and longitude into map units, so any label can sit on a real
+coordinate. **Never hand-edit a generated art module.** Change the script and re-run it; the build throws if a
+residual exceeds its map's ceiling.
+
+| | Mahua Vann (Pench) | Mahua Tola (Tadoba) |
+|---|---|---|
+| Source | the MP tourism road signboard (1:90,000) | the Mahua team's own core-and-buffer map (from 24 Dec) |
+| Anchors | Turia, Jamtara, Khawasa, Teliya | the team map's gate icons against the official pins |
+| Worst residual | **0.69 km** (Turia); ceiling 1.5 km | **0.93 km** (Zari); ceiling 1.0 km |
+| Scale check | the signboard's own 14-mile bar measures 23.13 km against 22.53 (ratio **1.027**, inside ±15%) | — (the team's map has no bar) |
+| Frame | 800 × 529 viewBox, 9.78 units/km | **660 × 484, the live map's own frame**, 7.381 units/km |
+| Tint | one: the signboard draws core and buffer in the same yellow | core darker inside the buffer, as the team's map draws it |
+
+### 24.2 What we found, worth keeping
+
+- **The signboard has no core boundary.** Core and buffer are one yellow, so Vann is drawn as one tint.
+- **The blue stripe on the signboard is not a river.** It is about 30 px wide and runs parallel to the frame. It
+  is not drawn.
+- **Tadoba at true scale is portrait**, and the page's frame is landscape. That is why the first redraw failed
+  (§24.3). The answer was to fit the contents into the live frame, not to reshape the frame.
+- **The team's map is an illustration, not a survey.** Its core and the official outline overlap about 83%
+  (IoU 0.834). Their edges are a mean of 0.78 km apart and 3.16 km apart at worst.
+- **The official "Navegaon" pin is the Navegaon & Ramdegi buffer gate** at the reserve's north tip, not the
+  Navegaon core gate. Paired with the right icon, Tola's worst residual fell from 3.92 km to 0.93 km.
+- **Tola's gates sit where the team's map draws them**, so every gate is on the correct side of the drawn zone
+  lines. The lodge stays on its own Google pin.
+- **The team's zone lines enclose six areas, not five.** The sixth is a ~10 km² pocket of Tadoba that their
+  map leaves unnamed, and so does ours.
+- **Madnapur keeps our spelling.** The team's map spells it "Madhapur".
+- **The live stylesheet DOES have a reveal below `lg`: `.sm\:inline-block` (640 px).** An implementer wrote
+  that it had none, and a reviewer found it in the downloaded file. It has no `md:` reveal and no `lg:hidden`.
+  **Check the downloaded stylesheet, never a memory of it**; `scripts/export_map_drop_ins.mjs --stylesheet`
+  does this for every class.
+- **On phones, six Tola marks are nudged slightly** (`markShift`) so that no two marks touch: Madnapur,
+  Navegaon & Ramdegi (~2.6 km, the largest), Nimdhale, Pangadi, Pangadi Aswal Chuha, Junona. This is ordinary
+  cartographic displacement. The nudge is zero from `lg` up, and each leader still starts at the true point.
+
+### 24.3 The rulings, in the order he made them
+
+1. **21 Dec — Vann approved:** *"Do not make any changes to the Mahua Vann map its perfectly good."*
+2. **21 Dec — Tola took three tries.**
+   - A true-scale redraw came out portrait and 1.35 screens tall: *"very big … spoiling the aesthetics"*.
+   - A compact version broke non-negotiable #8 (64% empty).
+   - The smallest size that kept #8 was still 1.22 screens.
+
+   His ruling: *"The size needs to be the one that is live now on mahuaresorts.com … just need more accurate
+   outline and remove the golden lines and accurate markings … rather [than] building a completely new one."*
+   The "golden lines" were Tola's local roads. NH 353E became an edge label with an arrow.
+3. **21 Dec — copy:** Tola is "Seven kilometres from Kolara Gate" (§1).
+4. **24 Dec, morning — the team's first round.**
+   - The heading became "Our coordinates".
+   - Tola was redrawn from the team's map, with the core in dark grey.
+   - The Irai Dam backwaters were removed.
+   - Tadoba Lake was removed (his popup ruling).
+5. **24 Dec — the Madnapur row:** the map's "From the gate" row reads "Five kilometres from Madnapur Gate";
+   *"Only the map details"*.
+6. **24 Dec, evening — the team's "final changes".**
+   - Both maps: capital C; core gates squares and buffer gates triangles; the legend explains both.
+   - Vann:
+     - Khawasa is nudged 0.76 km off the NH 44 line;
+     - Jamtara, Karmajhiri and Turia are core;
+     - Tikadi Gate is removed;
+     - the Maharashtra pointer keeps only "Khursapar · Sillari · Chorbahuli".
+   - Tola:
+     - all 19 gates sit at the team map's positions, each with a leader line to its name;
+     - core names are a size larger;
+     - the five core zones are named inside their boundaries;
+     - Khutwanda and Chouradeo are removed, and Pangadi Aswal Chuha is kept;
+     - the lodge is in a box outside the park, with an arrow (popup).
+7. **24 Dec — "Leave Vann as it is."** At tablet and small-laptop widths, Vann's lodge name crosses the NH 44
+   line. Below `lg`, Jamtara and Khawasa are dropped. Both stay. `check_maps.mjs` carries a dated, named
+   exception for Vann at 1024 px, where the Karmajhiri and Jamtara font boxes meet (an 8.0 px ink gap). The
+   exception prints on every run.
+8. **24 Dec — owed later:** a high-definition PNG of the maps, with SEO/SEM tagging.
+9. **25 Dec — final.**
+
+### 24.4 What each screen shows on Tola
+
+| Width | Names shown |
+|---|---|
+| phones | 10: the five core gates, Madnapur, the lodge, NH 353E, Chimur, the north arrow |
+| from 640 px (`sm:inline-block`) | also nine buffer gates and the Karwa and Kolsa zones |
+| from `lg` | everything (29 names) |
+
+Every gate's mark shows at every width; only names drop.
+
+Four buffer names stay desktop-only, each for a measured reason: Navegaon & Ramdegi, Agarzari & Dewada
+Adegaon, Pangadi Aswal Chuha and Belara. The Tadoba, Kolara and Moharli zone names are also desktop-only:
+each fits nowhere within 1 km below `lg`. (Kolara would fit from 768 px, but the stylesheet has no `md:`
+reveal to use.)
+
+### 24.5 How the change reaches mahuaresorts.com
+
+The live site is the hosting partner's ASP.NET MVC re-implementation of our pages. It keeps our stylesheet
+and does not use our JavaScript, so **no branch here deploys it**.
+
+The partner gets two things:
+- the two map `<section>` blocks as drop-in HTML, from `node scripts/export_map_drop_ins.mjs --stylesheet
+  <file> --out <dir>`. Every class is checked against the live stylesheet, which must be downloaded with
+  `curl` (Node's fetch times out on this machine). The run must report 0 missing.
+- four plain-text edits on the Tola page, outside the map: the hero line, the intro's "seven-kilometre run",
+  the closing line and the meta description. The script writes them into its `README.txt` as exact find →
+  replace pairs. Each "find" is the text the partner's site was built from, and each "replace" is checked
+  against the build on every run.
+
+The home page needs nothing: its lodge "gate" line lives in `content/home.ts`, but `LodgeCards` is not
+routed.
+
+### 24.6 The final review and its one fix wave (25 Dec)
+
+A whole-branch review covered every task. It gave Task 6e (the live-format Tola map) its first review. The
+verdict was "with fixes": 0 critical, 4 important, 13 minor. **Nothing it found changed a pixel the client
+approved.** All four important findings were in what ships to the hosting partner or in the rigs:
+1. **`check_maps --route` failed open.** A route matching nothing printed ALL PASS and exited 0. Under Git
+   Bash, `/mahua-tola` is rewritten into a Windows path, so this was easy to hit. It now exits non-zero
+   when a filter leaves nothing to check, rejects unknown flags, and prints how many routes × widths it
+   checked.
+2. **Two rigs and the build script wrote into old evidence folders by default**, and that had already
+   overwritten evidence once. `--out` is now required for `check_maps.mjs` and `export_map_drop_ins.mjs`.
+   `build_map.mjs` writes its check pictures only with `--preview DIR`.
+3. **Comments said Tola's gates sit on their official pins.** They sit at the team map's icon points.
+4. **The partner's README lacked the four Tola text edits.** They are now written and verified by the script.
+
+The wave also:
+- removed dead code from the rejected designs (`mobileDrop`, the unused label sides, a portrait-only frame
+  path), together with the three tests that covered only it, taking the suite from 622 to **619**;
+- corrected stale comments and a vacuous test;
+- made the removed-name check case-insensitive;
+- excluded `.superpowers/` from lint (warnings 9 → 6);
+- tightened `serve_out.mjs`'s path guard;
+- added a check that the lodge box contains its own text at every width.
+
+**Both rendered map sections and both generated art modules are byte-identical before and after the wave.**
+That was the rule it ran under.
+
+**Accepted as the client saw them, not fixed:**
+- **Tola's key keeps a "Town" row on phones and tablets**, where Chimur's name is hidden. He saw it in the
+  phone pictures and approved the maps.
+- **Spec §8's "every drawn kind has a legend entry" is superseded.** The NH 353E arrow and the zone names
+  carry their own words, so they need no key entry.
+
+**Left as minor, recorded here so nobody rediscovers them:**
+- `lib/tola-map-art.ts`'s generated header still mentions "road lines". It is a comment, emitted by
+  `build_map.mjs`'s template, and was left so the module stayed byte-identical.
+- Vitest's include pattern would pick up any `*.test.ts` dropped under `.superpowers/`.
+- The README's "Vann needs nothing beyond its map" was checked once by hand, not by the script.
+- The ledger's other deferred minors, about 55, were triaged OK-DEFERRED in
+  `.superpowers/sdd/2026-12-21-property-maps-accuracy/final-review.md`, which is git-ignored.

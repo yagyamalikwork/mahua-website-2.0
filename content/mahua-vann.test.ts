@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { media } from "@/lib/media";
+import { placePoint } from "@/components/sections/PropertyMap";
+import { VANN_MAP_ART } from "@/lib/vann-map-art";
 import {
   findRepeatedShape,
   PROPERTY_FULL_BLEED_SHAPES,
@@ -159,15 +161,88 @@ describe("VANN_CHAPTERS", () => {
     }
   });
 
-  it("places every map label inside the artwork", () => {
+  it("places every map label, and the lodge, inside the artwork", () => {
     const map = VANN_COPY.mapCopy?.["vann-where"];
     expect(map, "no map copy").toBeDefined();
-    for (const l of [...(map?.labels ?? []), map!.lodge]) {
-      expect(l.x, `${l.text} x`).toBeGreaterThanOrEqual(0);
-      expect(l.x, `${l.text} x`).toBeLessThanOrEqual(1);
-      expect(l.y, `${l.text} y`).toBeGreaterThanOrEqual(0);
-      expect(l.y, `${l.text} y`).toBeLessThanOrEqual(1);
+    for (const l of [...map!.labels, map!.lodge]) {
+      const { x, y } = placePoint(l, VANN_MAP_ART);
+      expect(x, `${l.text} x`).toBeGreaterThanOrEqual(0);
+      expect(x, `${l.text} x`).toBeLessThanOrEqual(1);
+      expect(y, `${l.text} y`).toBeGreaterThanOrEqual(0);
+      expect(y, `${l.text} y`).toBeLessThanOrEqual(1);
     }
+  });
+
+  it("keeps its names beside their marks and its lodge beside its flower — no leader lines, no box", () => {
+    // Mahua Tola's names stand off on leader lines and its lodge sits in a box
+    // since 24 Dec 2026; every one of those is opt-in from the copy, and Vann's
+    // map, approved as it is, opts into none of them.
+    const map = VANN_COPY.mapCopy!["vann-where"];
+    expect(map.lodge.callout).toBeUndefined();
+    for (const l of map.labels) {
+      expect(l.callout, l.text).toBeUndefined();
+      expect(l.markShift, l.text).toBeUndefined();
+      expect(l.fromTablet, l.text).toBeUndefined();
+      expect(l.short, l.text).toBeUndefined();
+      expect(l.kind, l.text).not.toBe("zone");
+    }
+  });
+
+  // Eight until 24 Dec 2026, when the Mahua team had Tikadi Gate removed.
+  it("marks the seven gates the map still draws, and not Tikadi (the Mahua team, 24 Dec 2026)", () => {
+    const map = VANN_COPY.mapCopy?.["vann-where"];
+    const gates = map!.labels.filter((l) => l.kind === "gate").map((l) => l.text).sort();
+    expect(gates).toEqual([
+      "Jamtara Gate",
+      "Karmajhiri Gate",
+      "Khawasa Gate",
+      "Masurnala Gate",
+      "Rukhad Gate",
+      "Teliya Gate",
+      "Turia Gate",
+    ]);
+    expect(map!.labels.some((l) => /Tikadi/i.test(l.text))).toBe(false);
+  });
+
+  it("tiers its gates: core Turia, Karmajhiri and Jamtara; buffer the other four (the Mahua team, 24 Dec 2026)", () => {
+    // Squares for core, triangles for buffer; the legend names the shapes, so no
+    // gate's own name says "Core" or "Buffer".
+    const gates = VANN_COPY.mapCopy!["vann-where"].labels.filter((l) => l.kind === "gate");
+    const names = (tier: string) => gates.filter((l) => l.gate === tier).map((l) => l.text).sort();
+    expect(names("core")).toEqual(["Jamtara Gate", "Karmajhiri Gate", "Turia Gate"]);
+    expect(names("buffer")).toEqual(["Khawasa Gate", "Masurnala Gate", "Rukhad Gate", "Teliya Gate"]);
+    expect(gates.every((l) => l.gate === "core" || l.gate === "buffer")).toBe(true);
+    for (const l of gates) expect(l.text, l.text).not.toMatch(/core|buffer/i);
+  });
+
+  it("lists three Maharashtra gates, not six (the client, 24 Dec 2026)", () => {
+    const pointer = VANN_COPY.mapCopy!["vann-where"].labels.find((l) => l.text === "Pench, Maharashtra side");
+    expect(pointer?.detail).toBe("Khursapar · Sillari · Chorbahuli");
+  });
+
+  it("keys the gate shapes: core zone gate, then buffer zone gate, in place of one 'Park entry gate'", () => {
+    const legend = VANN_COPY.mapCopy!["vann-where"].legend.map((e) => [e.swatch, e.text]);
+    expect(legend).toEqual([
+      ["park", "Tiger reserve"],
+      ["water", "Water"],
+      ["highway", "National highway"],
+      ["coreGate", "Core zone gate"],
+      ["bufferGate", "Buffer zone gate"],
+      ["town", "Town"],
+    ]);
+  });
+
+  it("names where NH 44 leads, both ways, and points to Pench's Maharashtra side", () => {
+    const map = VANN_COPY.mapCopy?.["vann-where"];
+    const roads = map!.labels.filter((l) => l.kind === "road").map((l) => l.text);
+    expect(roads).toEqual(expect.arrayContaining(["NH 44", "To Seoni · Jabalpur", "To Nagpur", "Pench, Maharashtra side"]));
+  });
+
+  it("titles the map 'Our Coordinates', capital C, and keeps the distance on the page (the Mahua team, 24 Dec 2026)", () => {
+    const map = VANN_COPY.mapCopy?.["vann-where"];
+    expect(map?.heading).toEqual({ text: "Our Coordinates", dim: "Coordinates" });
+    // The old title carried the distance; it still has a home below it.
+    expect(map?.gettingThere).toContainEqual({ label: "From the gate", value: "Five kilometres from Turia Gate" });
   });
 
   // **"keeps an even number of quiet experiences between each hero" was

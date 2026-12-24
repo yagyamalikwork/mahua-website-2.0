@@ -55,7 +55,8 @@ export const TOLA_CHAPTERS: readonly PropertyChapter[] = [
     // that exact sentence as chapter 01 on 9 Aug, and it is the clearest
     // evidence a visitor could have that they are reading a template. Vann's
     // rewrite (Task 12) moved its own copy of the line to its map section;
-    // Tola's map does the same, below.
+    // Tola's map does the same, below — in the "From the gate" row only since
+    // 24 Dec 2026, when both map headings became "Our coordinates".
     id: "tola-reserve",
     number: "01",
     label: "The Reserve",
@@ -228,7 +229,7 @@ export const TOLA_CONTACT: PropertyContactCopy = {
 export const TOLA_COPY: PropertyPageCopy = {
   heroCopy: {
     headline: "Tadoba, raw and close to the gate",
-    sub: "Mahua Tola — on the Hattinala river, five kilometres from Kolara Gate.",
+    sub: "Mahua Tola — on the Hattinala river, seven kilometres from Kolara Gate.",
     scrollCue: "Discover the lodge",
   } satisfies HeroCopy,
 
@@ -240,8 +241,12 @@ export const TOLA_COPY: PropertyPageCopy = {
       // a template (content/mahua-tola.test.ts's "does not reuse Mahua
       // Vann's opening headline" guards this mechanically). Vann's rewrite
       // (Task 12) moved its own copy of the line down to its map section;
-      // this page's map does the same, below, with a Kolara-specific
-      // wording of its own rather than Vann's exact sentence.
+      // this page's map did the same, below, with a Kolara-specific
+      // wording of its own rather than Vann's exact sentence — until 24 Dec
+      // 2026, when both maps were retitled "Our coordinates". Kolara's seven
+      // kilometres now live in the hero's sub-line, this chapter's body and the
+      // invitation; the map's "From the gate" row has named Madnapur Gate
+      // since 24 Dec 2026, by the client's ruling (see the row, below).
       //
       // This heading opens on Tadoba's tiger density instead — the fact this
       // reserve is actually known for — and the body's second paragraph
@@ -253,11 +258,14 @@ export const TOLA_COPY: PropertyPageCopy = {
         // First sentence rewritten in the whole-branch review's fix wave (10
         // Aug 2026): it shared the clause "close enough to [Gate] to be
         // among the first vehicles through it" verbatim with Mahua Vann's
-        // own opening paragraph, bar the gate name. Same fact (five
-        // kilometres, Kolara Gate — see mapCopy and gettingThere below), put
+        // own opening paragraph, bar the gate name. Same fact (seven
+        // kilometres, Kolara Gate — as the hero's sub-line has it), put
         // differently, and leading with what actually distinguishes this
-        // reserve rather than a sentence shape Vann's file already used.
-        "Mahua Tola sits at the edge of the Tadoba-Andhari Tiger Reserve, a five-kilometre run from " +
+        // reserve rather than a sentence shape Vann's file already used. It
+        // keeps Kolara on purpose: the map's "From the gate" row moved to
+        // Madnapur on 24 Dec 2026 and the client ruled that only that row
+        // changes (content/mahua-tola.test.ts guards this sentence's Kolara).
+        "Mahua Tola sits at the edge of the Tadoba-Andhari Tiger Reserve, a seven-kilometre run from " +
           "Kolara Gate that puts its jeeps at the front of the queue when the barrier lifts. Tadoba " +
           "carries one of the highest tiger densities anywhere in the country, and the drives here " +
           "are guided by trackers who know this forest's cats by name.",
@@ -270,134 +278,341 @@ export const TOLA_COPY: PropertyPageCopy = {
 
   mapCopy: {
     "tola-where": {
-      // A Kolara-specific wording of the sentence Vann's own map carries,
-      // not Vann's exact words — see the note on columnCopy above for why
-      // chapter 01 could not use this line, and why the map is where it
-      // belongs.
-      heading: { text: "Five kilometres from Kolara Gate", dim: "Kolara" },
+      // 24 Dec 2026, the Mahua team via the client: both maps are titled "Our
+      // Coordinates" (the 'C' capitalised the same day, at their request). It was
+      // "Seven kilometres from Kolara Gate" — a
+      // Kolara-specific wording of the line Vann's map carried. That distance
+      // (client ruling, 21 Dec 2026: seven kilometres, straight line from the
+      // official Kolara pin to the lodge's pin; Madnapur Gate is nearer at
+      // 2.2 km) is still on the page, in the hero's sub-line. "From the gate"
+      // below has named Madnapur instead since 24 Dec 2026 (see the row).
+      heading: { text: "Our Coordinates", dim: "Coordinates" },
       art: "tola",
-      // x/y are fractions of the artwork's own 660×484 box (mapRight=660 in
-      // scripts/build_map.mjs; height is the untouched source height), read
-      // off reference/wp-media/property-pages/Mahua-website_Tola-tadoba-map2.jpg
-      // in source pixels (px, py) and converted x = px/660, y = py/484.
-      // Verified by eye against 5×-upscaled, gridded crops of the source,
-      // not against memory — see the task report for the crop coordinates
-      // used.
+      // Rebuilt 21 Dec 2026; reshaped 24 Dec 2026. The SHAPES are the Mahua
+      // team's own illustrated core-and-buffer map
+      // (reference/client-art/maps/tadoba-core-and-buffer-map.jpg), traced by
+      // scripts/build_map.mjs and fitted to the official Tadoba-Andhari Tiger
+      // Reserve pins (mytadoba.mahaforest.gov.in). Their map draws the buffer as
+      // well as the reserve, so the same 660 × 484 frame holds it at 7.381
+      // units/km (8.59 on the reserve-only map of 21 Dec): every gate sits
+      // closer to its neighbours than it did.
       //
-      // Every named place on this artwork — Nimdela through Mamala below —
-      // shares one icon (a two-panel brown glyph), and the artwork's own
-      // legend names that icon "National park entry gate", not "village".
-      // Unlike Vann's map, which draws two visibly different marks (a solid
-      // square for its three named Gates, a plain dot for its eight
-      // villages), Tola's artwork draws no separate village mark at all —
-      // so every icon-bearing name below is transcribed as `kind: "gate"`,
-      // matching what the artwork itself prints, rather than split by guess
-      // into "real" gates and villages that merely share a glyph. Tadoba's
-      // buffer zone genuinely does run this many named entry points (Moharli
-      // and Kolara are Tadoba's two core-zone gates; the rest — Navegaon,
-      // Khutwanda, Zari, Pangadi, Junona, Devada, Madnapur among them — are
-      // its buffer-zone gates), which is consistent with, not contradicted
-      // by, reading the legend literally.
+      // THE GATES, 24 Dec 2026: every gate the team's map draws, at the point
+      // scripts/build_map.mjs measured off its own gate icon (`at`, not a
+      // latitude/longitude pin), and named as that map names it, less its "Core"
+      // or "Buffer": the key says which is which by the mark, a core gate a
+      // square and a buffer gate a triangle. The team asked us to "mark the
+      // gates the same way it is marked on the reference map, with gate
+      // location-pin followed by line connected/pointed to its respective
+      // name", so each name stands off its mark on a leader line (`callout`, see
+      // PropertyMap.tsx), on the side their map sets it wherever ours has the
+      // room, and core names are set a size up and buffer names a size down
+      // ("smaller font for Buffer Gates and slightly bigger font for the Core
+      // gates to create importance").
       //
-      // "Agarzari" is the one exception: it is the only named place on the
-      // artwork with NO icon beside it at all (checked directly against the
-      // source — the two icons just above it both belong to "Devada
-      // Adegaon"). A bare name with no icon is exactly what a village dot
-      // means on Vann's map, so it is transcribed as `kind: "village"` here
-      // — the one place this page's map actually uses the swatch this
-      // task's authorised extra work added, rather than adding an unused
-      // legend line.
+      // Removed by the client the same day: Khutwanda, and the Chouradeo buffer
+      // gate near Kolara. Neither was measured, so neither can be drawn. "Only
+      // remove the gates I have mentioned to you do not remove anything else":
+      // Pangadi Aswal Chuha, beside Pangadi, stays.
+      //
+      // BELOW `lg` (phones and tablets) the words are about twice their desktop
+      // size in map units, and nineteen names cannot fit. Every gate's MARK
+      // shows at every width. On a phone, the five core gates' names show, and
+      // Madnapur's, which the "From the gate" row names. From a tablet up (the
+      // live stylesheet's `sm`, 640 px: `fromTablet`), nine buffer names join
+      // them, in the cream margins and open buffer: Nimdhale, Alizanza,
+      // Palasgaon, Shirkada, Samanth, Keslaghat, Peth Zari, Mamla and Junona.
+      // Below `lg` each reads its `short` name, without " Gate". The four buffer
+      // names left are desktop only, measured at 640 px, where the type is
+      // largest: Navegaon & Ramdegi and Agarzari & Dewada Adegaon run off the
+      // map's left edge, Pangadi Aswal Chuha off its right, and Belara meets
+      // the lodge's box and Palasgaon's name. Two of the core's five zones are
+      // named from a tablet up too, Karwa and Kolsa (see the zones, below).
+      // A few marks stand a little off their points on a
+      // phone (`markShift`), where they sit closer together than they are big.
+      // Every position was set in a browser against scripts/check_maps.mjs,
+      // which holds every name, leader line, mark, arrow and the lodge's box
+      // clear of one another at 390, 640, 768, 1024, 1280, 1366, 1440 and
+      // 1920 px (and was run at 700, 900 and 1023 too).
+      //
+      // A tablet's name is never drawn at a phone's size, so its `phone` (below)
+      // is never seen: it only steers where its words go as the type steps up
+      // from `lg` to `sm`, half way there at `sm`, a sixth at `md`, none at `lg`.
+      //
+      // Madnapur leads the list, as the gate "From the gate" names; the list
+      // order is the phone's priority wherever `declutterMobile` decides (it
+      // leaves a label on a leader line to the rig, which has the last word).
       labels: [
-        // Kolara and Moharli lead the gate list — reordered in the
-        // whole-branch review's fix wave (10 Aug 2026) for
-        // `declutterMobile` in components/sections/PropertyMap.tsx, which
-        // keeps whichever of two colliding gate labels it reaches first
-        // and drops the rest. Kolara is the one gate this very page names
-        // elsewhere (the map's own heading, and gettingThere below) and
-        // Moharli is Tadoba's other core-zone gate (the fourteen gates
-        // after these two are all buffer-zone entry points, sharing the
-        // artwork's one settlement icon with no way to tell them apart on
-        // the drawing itself) — between them the two gates an actual guest
-        // is most likely to use, so they are the two that must survive a
-        // phone screen too small to show all sixteen.
-        { text: "Kolara", x: 0.4591, y: 0.2025, kind: "gate" },
-        { text: "Moharli", x: 0.4712, y: 0.595, kind: "gate" },
-        // The rest, north-west cluster first, then clockwise.
-        { text: "Nimdela", x: 0.3227, y: 0.1322, kind: "gate" },
-        { text: "Ramdegi", x: 0.3788, y: 0.1198, kind: "gate" },
-        { text: "Alizanza", x: 0.4197, y: 0.157, kind: "gate" },
-        { text: "Navegaon", x: 0.3697, y: 0.1756, kind: "gate" },
-        { text: "Madnapur", x: 0.5197, y: 0.2893, kind: "gate" },
-        { text: "Shirkheda", x: 0.6258, y: 0.3678, kind: "gate" },
-        { text: "Khutwanda", x: 0.4212, y: 0.4318, kind: "gate" },
-        { text: "Junona", x: 0.4712, y: 0.655, kind: "gate" },
-        // One label for both icons — the artwork sets "Devada" and
-        // "Adegaon" as one combined name over a pair of adjacent icons.
-        // "Adegaon" itself is the spelling the property's own postal
-        // address uses (TOLA_CONTACT.address, below), which cross-confirms
-        // it against a source outside this map.
-        { text: "Devada Adegaon", x: 0.4364, y: 0.7025, kind: "gate" },
-        { text: "Pangadi", x: 0.703, y: 0.6157, kind: "gate" },
-        { text: "Aswal Chuha", x: 0.7121, y: 0.6612, kind: "gate" },
-        { text: "Zari", x: 0.6682, y: 0.7707, kind: "gate" },
-        { text: "Mamala", x: 0.6667, y: 0.8636, kind: "gate" },
-        // The one village dot the artwork actually draws — see the long
-        // note above.
-        { text: "Agarzari", x: 0.3712, y: 0.7273, kind: "village" },
-        // Water: the four named lakes and the dam backwaters. Tadoba Lake
-        // leads — the reserve's own namesake, and (same reordering, same
-        // reason as the gates above) the one of the three tightly
-        // clustered lake names here that `declutterMobile` should keep
-        // when a phone screen cannot show Pandharpauni, Tadoba and Jamni
-        // separately.
-        { text: "Tadoba Lake", x: 0.4061, y: 0.3285, kind: "water" },
-        { text: "Pandharpauni Lake", x: 0.4106, y: 0.2789, kind: "water" },
-        { text: "Jamni Lake", x: 0.453, y: 0.3202, kind: "water" },
-        { text: "Teliya Lake", x: 0.4894, y: 0.5455, kind: "water" },
-        { text: "Irai Dam Backwaters", x: 0.3333, y: 0.5992, kind: "water" },
-        // The four numbered safari zones.
-        { text: "Zone 1", x: 0.3652, y: 0.5372, kind: "zone" },
-        { text: "Zone 2", x: 0.2879, y: 0.2004, kind: "zone" },
-        { text: "Zone 3", x: 0.5197, y: 0.1157, kind: "zone" },
-        { text: "Zone 4", x: 0.7303, y: 0.7273, kind: "zone" },
-        // The road's own destination labels, transcribed verbatim —
-        // "Chimur" and "Chandrapur" mark actual junctions (each has its own
-        // dot on the artwork); "To Umred" and "Nagpur to Gadchiroli" are
-        // bare directional signage.
-        { text: "Chimur", x: 0.3909, y: 0.0455, kind: "road" },
-        { text: "To Umred", x: 0.5076, y: 0.0413, kind: "road" },
-        { text: "To Nagpur", x: 0.1773, y: 0.5372, kind: "road" },
-        { text: "Nagpur to Gadchiroli", x: 0.8409, y: 0.3616, kind: "road" },
-        { text: "Chandrapur", x: 0.303, y: 0.9628, kind: "road" },
+        // The team's map spells it "Madhapur". The page spells it Madnapur, as
+        // the client's own ruling for the "From the gate" row does ("Five
+        // kilometres from Madnapur Gate"). Its name runs south of its mark, into
+        // open buffer: north-east, where the team's map sets it, is where the
+        // lodge's box now sits, and its own arrow runs in from the east.
+        {
+          text: "Madnapur Gate",
+          short: "Madnapur",
+          at: "Madnapur Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "right",
+          callout: { dx: -10.7, dy: 74.3, phone: { dx: -10.7, dy: 81.3 } },
+          markShift: { dx: -5, dy: 4.5 },
+        },
+        { text: "Kolara Gate", at: "Kolara Gate", kind: "gate", gate: "core", short: "Kolara", side: "right", callout: { dx: 3.3, dy: -41.1 } },
+        // NH 353E, from Chimur north to Umred and Nagpur — the map's one highway,
+        // named where it leaves the top edge, with a small arrow pointing the way
+        // and no line (client, 21 Dec 2026: "remove the golden lines"; "Name it at
+        // the map edge"). `at` is the point scripts/build_map.mjs computed on the
+        // straight line Chimur → Umred, 17 units below the frame's top edge.
+        { text: "NH 353E · To Umred, Nagpur", at: "NH 353E", kind: "exit", toward: "north" },
+        // The team's map sets Navegaon's name north-east of it; there, ours
+        // carries Alizanza's and Kolara's, so it runs north-west, into cream.
+        {
+          text: "Navegaon Gate",
+          short: "Navegaon",
+          at: "Navegaon Gate",
+          kind: "gate",
+          gate: "core",
+          side: "left",
+          callout: { dx: -15, dy: -19.8, phone: { dx: -16, dy: -21.8 } },
+        },
+        {
+          text: "Moharli Gate",
+          short: "Moharli",
+          at: "Moharli Gate",
+          kind: "gate",
+          gate: "core",
+          side: "left",
+          callout: { dx: -48.6, dy: -5.2, phone: { dx: -50.6, dy: -6.2 } },
+        },
+        {
+          text: "Pangadi Gate",
+          short: "Pangadi",
+          at: "Pangadi Gate",
+          kind: "gate",
+          gate: "core",
+          side: "right",
+          callout: { dx: 25.1, dy: 17.8, phone: { dx: 85.1, dy: 7.8 } },
+          markShift: { dx: -4, dy: 4 },
+        },
+        { text: "Zari Gate", at: "Zari Gate", kind: "gate", gate: "core", short: "Zari", side: "right", callout: { dx: 55.6, dy: 24.4 } },
+        // The other buffer gates: nine from a tablet up, four desktop only (see
+        // above).
+        //
+        // On a phone its mark would sit under the highway's name, at the park's
+        // very tip, so there it stands a little south-east, inside the tip.
+        {
+          text: "Navegaon & Ramdegi Gate",
+          at: "Navegaon & Ramdegi Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "left",
+          callout: { dx: -11.5, dy: -2.6 },
+          markShift: { dx: 6, dy: 18 },
+          desktopOnly: true,
+        },
+        // On a phone Navegaon's name runs between the highway's and this mark,
+        // with no room to spare, so there the mark stands a little south. On a
+        // tablet its words stand a little lower, clear of Navegaon's.
+        {
+          text: "Nimdhale Gate",
+          short: "Nimdhale",
+          at: "Nimdhale Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "left",
+          callout: { dx: -15, dy: 0.2, phone: { dx: -15, dy: 12.2 } },
+          markShift: { dx: 0, dy: 9.5 },
+          fromTablet: true,
+        },
+        // On a tablet its words stand a little higher, between the highway's
+        // name and Kolara's.
+        {
+          text: "Alizanza Gate",
+          short: "Alizanza",
+          at: "Alizanza Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "right",
+          callout: { dx: 4.3, dy: -37.8, phone: { dx: 4.3, dy: -45.8 } },
+          fromTablet: true,
+        },
+        { text: "Belara Gate", at: "Belara Gate", kind: "gate", gate: "buffer", side: "right", callout: { dx: 25.1, dy: -0.1 }, desktopOnly: true },
+        {
+          text: "Palasgaon Gate",
+          short: "Palasgaon",
+          at: "Palasgaon Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "right",
+          callout: { dx: 26.9, dy: 4.3 },
+          fromTablet: true,
+        },
+        {
+          text: "Shirkada Gate",
+          short: "Shirkada",
+          at: "Shirkada Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "right",
+          callout: { dx: 20.4, dy: -0.5 },
+          fromTablet: true,
+        },
+        {
+          text: "Pangadi Aswal Chuha Gate",
+          at: "Pangadi Aswal Chuha Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "right",
+          callout: { dx: 24.6, dy: -17.8 },
+          markShift: { dx: 8, dy: -8 },
+          desktopOnly: true,
+        },
+        {
+          text: "Samanth Gate",
+          short: "Samanth",
+          at: "Samanth Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "right",
+          callout: { dx: 49.1, dy: 3.8 },
+          fromTablet: true,
+        },
+        {
+          text: "Keslaghat Gate",
+          short: "Keslaghat",
+          at: "Keslaghat Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "right",
+          callout: { dx: 19.5, dy: 27.1 },
+          fromTablet: true,
+        },
+        // On a tablet its words stand a little higher, clear of Mamla's mark.
+        {
+          text: "Peth Zari Gate",
+          short: "Peth Zari",
+          at: "Peth Zari Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "left",
+          callout: { dx: -49.6, dy: 14, phone: { dx: -49.6, dy: 6 } },
+          fromTablet: true,
+        },
+        {
+          text: "Mamla Gate",
+          short: "Mamla",
+          at: "Mamla Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "left",
+          callout: { dx: -50, dy: 8.1 },
+          fromTablet: true,
+        },
+        {
+          text: "Agarzari & Dewada Adegaon Gate",
+          at: "Agarzari & Dewada Adegaon Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "left",
+          callout: { dx: -30.6, dy: 49 },
+          desktopOnly: true,
+        },
+        // On a tablet its words stand a little lower, clear of Moharli's.
+        {
+          text: "Junona Gate",
+          short: "Junona",
+          at: "Junona Gate",
+          kind: "gate",
+          gate: "buffer",
+          side: "left",
+          callout: { dx: -58.1, dy: 3.3, phone: { dx: -58.1, dy: 17.3 } },
+          markShift: { dx: 5, dy: 5 },
+          fromTablet: true,
+        },
+        // THE CORE'S ZONES, 24 Dec 2026: "no need to for markings just simply
+        // write the name of the zone inside the zone boundary". Each is centred
+        // on the point scripts/build_map.mjs measured off the team's map, or
+        // within a kilometre of it (`callout` moves a zone's name, and draws no
+        // line), wholly inside its own zone. No zone is wide enough to hold its
+        // name at a phone's type size. From a tablet up (`fromTablet`, 640 px,
+        // where the type is largest below lg) Karwa and Kolsa hold theirs with
+        // room to spare: any point within a kilometre of their own would do,
+        // with 5 px round the words at the worst of them and 8 px or more at
+        // their own. The other three are desktop only, measured in a browser
+        // on every point within a kilometre: none holds Tadoba's name (67
+        // units wide at 640 px, 50 at 768) or Moharli's (77 and 58: the strip
+        // is ~52) below lg, and Kolara's (65 at 640 px) fits only from 768 px,
+        // where the live stylesheet has no reveal. The sixth
+        // piece the zone lines enclose, a small pocket of Tadoba south of the
+        // team's Khutwanda icon, is unnamed on their map and unnamed here.
+        //
+        // Tadoba's point sits east of its zone's middle, within a hair of the zone
+        // line: its name moves 0.4 km west, centred between the line and the
+        // core's edge.
+        { text: "Tadoba", at: "Tadoba zone", kind: "zone", callout: { dx: -3.3, dy: 0 }, desktopOnly: true },
+        { text: "Kolara", at: "Kolara zone", kind: "zone", desktopOnly: true },
+        // Moharli's zone is a narrow strip: its name fits only a little north-west
+        // of the measured point (0.8 km), where the strip is widest.
+        { text: "Moharli", at: "Moharli zone", kind: "zone", callout: { dx: -4.5, dy: -3.5 }, desktopOnly: true },
+        { text: "Karwa", at: "Karwa zone", kind: "zone", fromTablet: true },
+        { text: "Kolsa", at: "Kolsa zone", kind: "zone", fromTablet: true },
+        { text: "Chimur", lat: 20.49423, lon: 79.37382, kind: "town" },
+        // "To Chandrapur" and every road name were here until 21 Dec 2026: the
+        // client asked that only highways be named, with where they go.
+        //
+        // No water, since 24 Dec 2026. "Irai Dam backwaters" went at the Mahua
+        // team's request — "it is not that necessary as it is also not shown
+        // in the attached map" — and "Tadoba Lake" with it, by the client's
+        // ruling the same day: their map does not draw it either, and inside
+        // the now-darker core it would barely have read.
       ],
-      lodge: { text: "Mahua Tola", x: 0.5742, y: 0.1653 },
+      // The client's own Google Maps pin, 21 Dec 2026. Since 24 Dec 2026 the
+      // flower and the name sit in a box off the park, north-east of the pin
+      // (`callout`: the box's top-left corner), and an arrow points from it to
+      // a ring on the pin — the Mahua team, via the client's ruling "Yes, box
+      // with an arrow". The pin itself did not move: it is right beside
+      // Madnapur Gate, as the team said ("Here between right next to Madnapur").
+      lodge: { text: "Mahua Tola", lat: 20.399008, lon: 79.429495, callout: { x: 395, y: 100 } },
+      // Two tints since 24 Dec 2026: the core darker, the buffer lighter, as the
+      // Mahua team's own map draws them ("the core should be in dark grey as
+      // above dark green"). This supersedes the 21 Dec ruling that drew the
+      // reserve as one tint, "Reserve only, like Pench" — Pench's map is
+      // unchanged and still one tint. Core first: it is what the eye goes to.
+      // No highway swatch: no line is drawn for one. No water swatch: no water
+      // is drawn.
       legend: [
-        { swatch: "core", text: "Core area" },
+        { swatch: "core", text: "Core zone" },
         { swatch: "park", text: "Buffer zone" },
-        { swatch: "water", text: "Water" },
-        { swatch: "road", text: "Main road" },
-        // The artwork's own legend text for this icon — "National park
-        // entry gate", not Vann's shorter "Park entry gate" — kept verbatim
-        // rather than matched to Vann's file, per the brief's own
-        // instruction to transcribe spelling off the artwork rather than
-        // from memory or from the sibling page.
-        { swatch: "gate", text: "National park entry gate" },
-        // This task's authorised extra work: see the long comment on
-        // labels above for the one point on this map it actually describes.
-        { swatch: "village", text: "Village" },
-        // The artwork's own legend text for the mustard badges is "Zone
-        // number" — added here (whole-branch review fix wave, 10 Aug 2026)
-        // now that MapLegendEntryCopy's swatch union has a "zone" member.
-        // Until then the four numbered safari zones were drawn on the map
-        // (kind: "zone") with nothing in the key naming them — the same gap
-        // "village" once had, above, and the same fix.
-        { swatch: "zone", text: "Safari zone" },
+        // The key says what the shapes mean (24 Dec 2026), so no gate's name
+        // needs "Core" or "Buffer". It was one "National park entry gate" square.
+        { swatch: "coreGate", text: "Core zone gate" },
+        { swatch: "bufferGate", text: "Buffer zone gate" },
+        { swatch: "town", text: "Town" },
       ],
       gettingThere: [
         { label: "By air or train", value: "Nagpur, then by road to Chimur" },
         { label: "By road", value: "Chimur, 17 km" },
-        { label: "From the gate", value: "Five kilometres from Kolara Gate" },
+        // Madnapur since 24 Dec 2026, the client's ruling: "Replace 'Seven
+        // Kilometer from kolara gate' to '5 kms from Madnapur Gate' on the Mahua
+        // Tola map details section", then "only change the line in the Tola map
+        // details to 'Five kilometers from Madnapur Gate.'" — set in the site's
+        // British spelling, and without a full stop, like every other row.
+        //
+        // The distance is his. On the official pins, Madnapur Gate (20.3877757,
+        // 79.4119514) is 2.2 km from the lodge's pin (20.399008, 79.429495) in a
+        // straight line, so "five kilometres" reads as the distance by road. It
+        // is not ours to change.
+        //
+        // Only this row changed. Asked about the page's other four mentions (the
+        // hero's sub-line, chapter 01's first paragraph, the invitation's line
+        // and the meta description in app/mahua-tola/page.tsx), he ruled "Only
+        // the map details": they keep "seven kilometres from Kolara Gate".
+        // Kolara is the core safari gate; Madnapur is the nearest gate.
+        // content/mahua-tola.test.ts guards both halves.
+        { label: "From the gate", value: "Five kilometres from Madnapur Gate" },
       ],
+      scale: { km: 10, label: "10 km" },
     } satisfies PropertyMapCopy,
   },
 
@@ -564,7 +779,7 @@ export const TOLA_COPY: PropertyPageCopy = {
       // had, on the last sentence a visitor reads on either page. Tadoba's
       // tiger density is this page's own texture (already established in
       // columnCopy above), not Vann's, and belongs in its close too.
-      line: "Kolara Gate is five kilometres away, close enough that the tigers of Tadoba are almost part of the address. Write to us, or call, and we will take it from there.",
+      line: "Kolara Gate is seven kilometres away, close enough that the tigers of Tadoba are almost part of the address. Write to us, or call, and we will take it from there.",
       bookLabel: "Book Mahua Tola",
       contact: TOLA_CONTACT,
       sibling: {

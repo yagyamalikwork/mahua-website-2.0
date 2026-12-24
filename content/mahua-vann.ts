@@ -162,8 +162,10 @@ export const VANN_COPY: PropertyPageCopy = {
   columnCopy: {
     "vann-forest": {
       // Heading changed from the old file's "Five kilometres from the gate" —
-      // that line now belongs to vann-where (the map), below, and using it
-      // twice on one page would read as a mistake rather than an echo.
+      // that line moved to vann-where (the map), below, because using it
+      // twice on one page would read as a mistake rather than an echo. The
+      // map dropped it too on 24 Dec 2026 ("Our coordinates"); the distance
+      // now lives in the hero's sub-line and the map's "From the gate" row.
       heading: { text: "The forest of the Jungle Book", dim: "Jungle" },
       body: [
         // Carried over verbatim from the pre-redesign file — the words
@@ -180,75 +182,88 @@ export const VANN_COPY: PropertyPageCopy = {
 
   mapCopy: {
     "vann-where": {
-      heading: { text: "Five kilometres from the gate", dim: "gate" },
+      // 24 Dec 2026, the Mahua team via the client: both maps are titled "Our
+      // coordinates" (it was "Five kilometres from the gate"), then the same day
+      // "the 'C' in 'Our coordinates' need to be a capital 'C'". The distance is
+      // still on the page — the hero's sub-line and "From the gate" below.
+      heading: { text: "Our Coordinates", dim: "Coordinates" },
       art: "vann",
-      // x/y are fractions of the artwork's own 800×484 box (mapRight=800 in
-      // scripts/build_map.mjs; height is the untouched source height), read
-      // off reference/wp-media/property-pages/Mahua-website_Vann-pench-map.jpg
-      // in source pixels (px, py) and converted x = px/800, y = py/484 — the
-      // source is 968×484, so mapRight crops the legend/compass off the
-      // right edge and every coordinate below is transcribed against the
-      // *un-cropped* left 800px, which is exactly what the SVG draws.
-      // Verified by eye against 3×-upscaled crops of the source, not against
-      // memory — see the task report for the crop coordinates used.
+      // Rebuilt 21 Dec 2026 from the forest department's own "Tourism Road"
+      // signboard (reference/client-art/maps/pench-mp-tourism-road-signboard.jpg),
+      // pinned to real coordinates by scripts/build_map.mjs — see
+      // docs/superpowers/specs/2026-12-21-property-maps-accuracy-design.md. The
+      // old map's villages are gone: nothing official places them.
+      //
+      // ORDER IS PRIORITY ON A PHONE: declutterMobile keeps the first of two
+      // colliding labels, so Turia — the gate this page names — leads.
+      //
+      // GATE TIERS (24 Dec 2026, the Mahua team): Turia, Karmajhiri and Jamtara
+      // are CORE gates, drawn as squares; the rest are BUFFER gates, triangles.
+      // The legend says which is which, so no name carries "Core" or "Buffer".
+      //
+      // SIDES, tuned in a browser (21 Dec 2026, check_maps.mjs): Turia's words
+      // run left, or they run through the lodge's flower just east of it.
+      // Jamtara and Karmajhiri run left as the signboard itself sets them
+      // (Tikadi, whose icon touched Karmajhiri's and so ran right, was removed
+      // on 24 Dec 2026 — nothing else changed side). Teliya runs left: running
+      // right, its words crossed NH 44.
       labels: [
-        // The three named gates.
-        { text: "Turia Gate", x: 0.635, y: 0.603, kind: "gate" },
-        { text: "Karmajhiri Gate", x: 0.619, y: 0.376, kind: "gate" },
-        { text: "Jamtara Gate", x: 0.488, y: 0.318, kind: "gate" },
-        // Water.
-        { text: "Pench Reservoir", x: 0.416, y: 0.589, kind: "water" },
-        { text: "Pench River", x: 0.623, y: 0.114, kind: "water" },
-        // The artwork spells this "Totlah Doh Dam" — three words, not
-        // "Totladoh" as the live site's own copy and the brand record both
-        // have it. Transcribed off the artwork itself, per the brief's own
-        // instruction not to trust memory on spelling here.
-        { text: "Totlah Doh Dam", x: 0.44, y: 0.926, kind: "water" },
-        // The villages (black-dot markers on the artwork). Forest rest
-        // houses (Kumbhpani, Rukhad, the plain "Karmajhiri" beneath its
-        // Gate label, and Khawasa) are drawn with a triangle icon on the
-        // artwork, not a village dot, and MapLabelKind has no matching kind
-        // — rendering them as "village" would put a black dot where the
-        // source draws a different mark, so they are left off rather than
-        // mislabelled. See the task report.
-        { text: "Halal", x: 0.565, y: 0.103, kind: "village" },
-        { text: "Tikari", x: 0.555, y: 0.293, kind: "village" },
-        { text: "Ghumtara", x: 0.419, y: 0.448, kind: "village" },
-        { text: "Chindia", x: 0.519, y: 0.419, kind: "village" },
-        { text: "Alhatta", x: 0.51, y: 0.537, kind: "village" },
-        { text: "Payorthadi", x: 0.544, y: 0.676, kind: "village" },
-        { text: "Pulpuldoh", x: 0.285, y: 0.651, kind: "village" },
-        // The "Kurai" village dot's position is fixed to the exact figure
-        // already established in scripts/build_map.mjs's own road-gap
-        // comment (measured there for a different reason — bridging the
-        // road past this same dot) rather than re-eyeballed: "(690, 207) in
-        // the 968px source".
-        { text: "Kurai", x: 0.863, y: 0.428, kind: "village" },
-        // The road's own destination labels, as the brief's worked example
-        // allows.
-        { text: "Towards Seoni, Jabalpur", x: 0.809, y: 0.031, kind: "road" },
-        { text: "Towards Nagpur", x: 0.65, y: 0.812, kind: "road" },
+        { text: "Turia Gate", at: "Turia Gate", kind: "gate", gate: "core", side: "left" },
+        { text: "Karmajhiri Gate", at: "Karmajhiri Gate", kind: "gate", gate: "core", side: "left" },
+        { text: "Jamtara Gate", at: "Jamtara Gate", kind: "gate", gate: "core", side: "left" },
+        { text: "Teliya Gate", at: "Teliya Gate", kind: "gate", gate: "buffer", side: "left" },
+        // Khawasa runs left since 24 Dec 2026, when its mark moved off NH 44 (see
+        // build_map.mjs): running right, the highway, which now passes ~9 units
+        // east of the mark, would cut through the first letters of its name.
+        { text: "Khawasa Gate", at: "Khawasa Gate", kind: "gate", gate: "buffer", side: "left" },
+        { text: "Masurnala Gate", at: "Masurnala Gate", kind: "gate", gate: "buffer" },
+        { text: "Rukhad Gate", at: "Rukhad Gate", kind: "gate", gate: "buffer" },
+        // NH 44, and where it leads. Both southern labels sit right of the road,
+        // stacked, as "To Seoni · Jabalpur" does at the top: the pointer's gate
+        // list fits only on that side. (~390 map units long as the six-name,
+        // 65-character list it was until 24 Dec 2026, measured then; it is 32
+        // characters now, so it fits with room and was not re-measured.)
+        { text: "To Seoni · Jabalpur", at: "To Seoni · Jabalpur", kind: "road" },
+        { text: "NH 44", at: "NH 44", kind: "road" },
+        { text: "To Nagpur", at: "To Nagpur", kind: "road" },
+        {
+          text: "Pench, Maharashtra side",
+          at: "Pench, Maharashtra side",
+          kind: "road",
+          // 24 Dec 2026: the client, "Remove Koltimara, Surewani and Khubala from
+          // the 'Pench, Maharashtra Side' section"; the team, "It's just the
+          // first three". The pointer named six gates before.
+          detail: "Khursapar · Sillari · Chorbahuli",
+        },
+        // Kurai, the town on NH 44 north of the lodge (OpenStreetMap village
+        // area, 0.7 km from the highway). Khawasa is NOT repeated as a town:
+        // Khawasa Gate stands at the town (on the signboard its icon sits on
+        // NH 44; the Mahua team had it moved 0.76 km off the highway, into the
+        // park, on 24 Dec 2026), and two labels saying "Khawasa" a few pixels
+        // apart would be one name twice.
+        { text: "Kurai", lat: 21.81124, lon: 79.50814, kind: "town" },
+        { text: "Pench River", at: "Pench River", kind: "water" },
+        { text: "Totladoh Reservoir", at: "Totladoh Reservoir", kind: "water" },
       ],
-      lodge: { text: "Mahua Vann", x: 0.7, y: 0.655 },
+      // The client's own Google Maps pin, 21 Dec 2026 — 4.6 km from Turia Gate.
+      lodge: { text: "Mahua Vann", lat: 21.7303201, lon: 79.3806655 },
       legend: [
-        { swatch: "core", text: "Core area" },
-        { swatch: "park", text: "Buffer zone" },
+        // One tint: the signboard draws core and buffer in the same yellow.
+        { swatch: "park", text: "Tiger reserve" },
         { swatch: "water", text: "Water" },
-        { swatch: "road", text: "Main road" },
-        { swatch: "gate", text: "Park entry gate" },
-        // Added 9 Aug 2026 (Task 13's authorised extra work): the eight
-        // village dots below (Halal, Tikari, Ghumtara…) were already being
-        // drawn — PropertyMap has always rendered `kind: "village"` as a
-        // solid dot — but MapLegendEntryCopy's swatch union had no "village"
-        // member, so nothing in the key could name them. See
-        // components/sections/PropertyMap.tsx's SWATCH map.
-        { swatch: "village", text: "Village" },
+        { swatch: "highway", text: "National highway" },
+        // The key says what the shapes mean (24 Dec 2026), so a gate's name needs
+        // neither "Core" nor "Buffer". It was one "Park entry gate" square.
+        { swatch: "coreGate", text: "Core zone gate" },
+        { swatch: "bufferGate", text: "Buffer zone gate" },
+        { swatch: "town", text: "Town" },
       ],
       gettingThere: [
         { label: "By air or train", value: "Nagpur, then by road to Khawasa" },
         { label: "By road", value: "Khawasa Bus Stop, 8 km" },
         { label: "From the gate", value: "Five kilometres from Turia Gate" },
       ],
+      scale: { km: 10, label: "10 km" },
     } satisfies PropertyMapCopy,
   },
 
